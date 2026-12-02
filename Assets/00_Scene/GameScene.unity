@@ -902,7 +902,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7668686390072262661, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 366495568}
   m_SourcePrefab: {fileID: 100100000, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
 --- !u!224 &71878832 stripped
 RectTransform:
@@ -942,11 +945,41 @@ Transform:
   - {fileID: 71878832}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &270612690 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8782942177595095465, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
+  m_PrefabInstance: {fileID: 71878831}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &336738126 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8331562904760452591, guid: 5e68cec84a4184bc8be17f2a1583fea6, type: 3}
   m_PrefabInstance: {fileID: 746454641}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &366495566 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7668686390072262661, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
+  m_PrefabInstance: {fileID: 71878831}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &366495568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366495566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 274f55063477a2443b56b07ab02cc192, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI_Currency
+  _goldText: {fileID: 270612690}
+  _gemText: {fileID: 1775634581}
 --- !u!1001 &515503297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1547,6 +1580,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _clickPower: 1
   _autoPower: 1
+--- !u!114 &1775634581 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7359785119719825122, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
+  m_PrefabInstance: {fileID: 71878831}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1785124526
 GameObject:
   m_ObjectHideFlags: 0
