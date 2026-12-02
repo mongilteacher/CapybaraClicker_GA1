@@ -2,60 +2,91 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## 프로젝트 개요
+## 게임
 
-카피바라 테마의 **2D 클리커(방치형) 게임**을 만드는 Unity 프로젝트입니다. 현재는 초기 단계로, 아트·UI 프리팹·씬 골격은 갖춰져 있지만 게임 로직 스크립트는 아직 없습니다(`Assets/01_Script/Test.cs`는 비어 있는 템플릿입니다).
+세로 화면(1080×2400) 2D 클리커다. 카피바라를 눌러 골드를 벌고, 골드로 업그레이드를 산다. Unity `6000.3.22f1`과 URP 2D Renderer를 기준으로 하며, 씬은 `Assets/00_Scene/GameScene.unity` 하나다. UI 프리팹의 Canvas Scaler 기준 해상도도 1080×2400이다.
 
-- **Unity 버전**: `6000.3.22f1` (Unity 6.3) — `ProjectSettings/ProjectVersion.txt`
-- **렌더 파이프라인**: URP 2D (`Assets/Settings/UniversalRP.asset`, `Renderer2D.asset`)
-- **입력**: Input System 패키지 사용 (`activeInputHandler: 1` = 신규 Input System 전용). 레거시 `UnityEngine.Input` API는 동작하지 않으므로 `UnityEngine.InputSystem`을 사용하세요. 기본 액션 에셋: `Assets/Settings/InputSystem_Actions.inputactions`
-- **UI/텍스트**: uGUI + TextMesh Pro. 폰트 SDF 에셋은 `Assets/06_Font/` (LilitaOne — 영문/숫자, ONE-Mobile-POP — 한글)
-- **테스트**: `com.unity.test-framework` 설치됨, 아직 테스트 어셈블리(`.asmdef`)나 테스트 코드는 없음. 현재 모든 스크립트는 기본 `Assembly-CSharp`로 컴파일됩니다.
+## 범위
 
-## 명령어
+- 만드는 것: 카피바라 클릭, 오리 자동 공격, 골드와 젬, 손맛 연출과 대미지 플로터, 업그레이드 5종, 이메일 로그인과 회원가입, 출석체크 7칸, 게임 서버 저장
+- 만들지 않는 것: 피버, 동료 3종과 동료 탭, 상점·결제·광고, 룰렛·퀘스트, 랭킹·공지·펀챗, 소셜 로그인, 보너스 카피바라, 오브젝트 풀링, 통계 화면
+- 요청에 없는 기능은 추가하지 않는다.
 
-이 프로젝트는 Unity 에디터 중심으로 작업하며 별도의 빌드 스크립트/린터는 없습니다.
+## 용어
 
-- 열기: Unity Hub에서 `6000.3.22f1`로 프로젝트 폴더를 엽니다.
-- 에디터 연동: 이 환경에는 `unity-editor-mcp` MCP 서버가 연결되어 있어, 에디터 상태 확인·재컴파일·플레이 모드·씬/프리팹 조작을 MCP 도구로 수행할 수 있습니다. 스크립트 수정 후에는 재컴파일하고 콘솔 에러를 확인하세요.
-- 커맨드라인 테스트 실행(테스트 추가 후, 에디터가 같은 프로젝트를 열고 있지 않을 때):
+| 기획의 말 | 코드 이름 |
+| --- | --- |
+| 카피바라 | `Capybara` |
+| 오리의 자동 공격 | `AutoClicker` |
+| 골드·젬 | `CurrencyType.Gold`, `CurrencyType.Gem` |
+| 재화 | `Currency` |
+| 클릭 파워·자동 파워 | `ClickPower`, `AutoPower` |
+| 업그레이드 | `UpgradeType`, `UpgradeSpec` |
+| 계정 | `Account`, `PlayerId` |
+| 출석 | `AttendanceManager` |
+
+## 파일 자리
+
+- 새 에셋은 `Assets` 아래의 기존 번호 폴더(`00_Scene` ~ `07_Data`)에 둔다. 스크립트는 `Assets/01_Script`, 기획 값은 `Assets/07_Data`에 둔다.
+- 프리팹은 `Assets/02_Prefab`의 `Ingame`(Stage, Capybara, Duck, DamageFloater)과 `UI`(HUD, UI_UpgradeItem, UI_Login, UI_AttendancePopup)로 나눈다.
+- `Assets/04_Animation`의 클립과 Animator Controller는 요청 없이 고치지 않는다.
+- Unity가 생성한 파일과 폴더(`*.csproj`, `*.sln`, `Library`, `Temp`, `Logs`, `UserSettings`)는 손으로 고치지 않는다. 단, `Tools/Lint/Lint.csproj`는 커밋 검사용으로 직접 관리하는 파일이다.
+- 씬·프리팹 수정과 에셋 이동은 Unity Editor에서 하고, `.meta` 파일은 에셋과 함께 관리한다.
+
+## 씬 구조 (GameScene)
+
+- Hierarchy는 `--- Manager ---`, `--- Click ---`, `--- Game ---`, `--- UI ---` 네 묶음이다. 새 오브젝트도 맞는 묶음 아래에 둔다.
+- `Main Camera`와 `Global Light 2D`는 묶음 밖(루트)에, `BGM`은 `--- Manager ---` 아래에, `EventSystem`(InputSystemUIInputModule 포함)은 `--- UI ---` 아래에 있다. HUD 프리팹도 `--- UI ---` 아래에 있다.
+- `--- Game ---` 아래에 Stage, Capybara, Duck 프리팹이 있다. Capybara는 루트에 Box Collider 2D, 자식 `Visual`에 Sprite Renderer와 Animator가 있다.
+
+## UI
+
+- 제공 UI 프리팹과 자식 이름을 그대로 사용한다. 코드로 UI를 새로 만들지 않는다.
+- uGUI와 TextMeshPro를 사용한다. 기본 TMP 글꼴 대신 `Assets/06_Font`의 `LilitaOne SDF`와 `ONE-Mobile-POP SDF` 에셋을 쓰고, 세로 화면에서 배치를 확인한다.
+
+## 입력
+
+- 신형 Input System만 쓴다(Player Settings의 Active Input Handling이 Input System 전용). 누름은 `Pointer.current`로 받고 `Input.GetMouseButtonDown`은 쓰지 않는다.
+- 액션 파일은 `Assets/Settings/InputSystem_Actions.inputactions`다. uGUI의 EventSystem에는 InputSystemUIInputModule을 쓴다.
+
+## 코드 규칙
+
+Microsoft .NET 코딩 컨벤션을 따른다.
+
+| 대상 | 규칙 | 예 |
+| --- | --- | --- |
+| 클래스·메서드·프로퍼티·이벤트 | PascalCase | `Capybara`, `Hit`, `ClickPower` |
+| private 필드 | _camelCase | `_clickPower` |
+| 매개변수·지역 변수 | camelCase | `damage` |
+| const·static readonly | PascalCase | `MaxLevel` |
+| 인터페이스 | I + PascalCase | `IFeedback` |
+| 들여쓰기 | 공백 4칸 | |
+| 중괄호 | 새 줄에서 연다 | |
+
+Unity에서 더 지키는 것:
+
+- 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드를 쓰지 않는다.
+- `Awake`, `Update` 같은 Unity 메서드에도 `private`을 적는다.
+- 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
+
+## 커밋 검사
+
+Husky.Net(`dotnet-tools.json`) 훅이 커밋마다 실행된다. 클론 후 한 번 다음을 실행해야 훅이 켜진다.
+
+```
+dotnet tool restore
+dotnet husky install
+```
+
+- **pre-commit**: 스테이징된 `Assets/01_Script/**/*.cs`만 `Tools/Lint/Lint.csproj` + `.editorconfig` 규칙으로 검사한다(`.husky/task-runner.json`). 공백·들여쓰기·중괄호, 접근 한정자 누락(IDE0040), 이름 규칙(IDE1006)을 어기면 커밋이 막힌다. 커밋 전에 직접 돌려 보려면:
   ```
-  Unity.exe -batchmode -projectPath . -runTests -testPlatform EditMode -testResults TestResults.xml
+  dotnet format whitespace Tools/Lint/Lint.csproj --verify-no-changes --include <파일>
+  dotnet format style Tools/Lint/Lint.csproj --verify-no-changes --severity warn --include <파일>
   ```
-  단일 테스트는 `-testFilter <전체.테스트.이름>`을 추가합니다. PlayMode 테스트는 `-testPlatform PlayMode`.
+- **commit-msg**: 첫 줄이 `type: 설명` 형식이어야 한다. type은 `feat`(기능 추가), `fix`(버그 수정), `refactor`(동작 유지·구조 변경), `asset`(그림·소리·폰트), `docs`(문서), `test`(테스트), `chore`(설정·패키지 등 그 밖의 작업).
+- `.husky/` 파일은 `.gitattributes`로 LF 줄바꿈을 유지한다.
 
-## 에셋 구조 규칙
+## 작업 방식
 
-`Assets/` 아래는 번호 접두사 폴더로 구분합니다. 새 에셋은 해당 폴더에 넣으세요.
-
-| 폴더 | 내용 |
-|---|---|
-| `00_Scene` | `GameScene.unity` (메인 씬) |
-| `01_Script` | C# 스크립트 |
-| `02_Prefab/Ingame` | 월드 오브젝트: `Capybara`, `Duck`, `Stage`, `DamageFloater` |
-| `02_Prefab/UI` | `HUD`, `UI_Login`, `UI_AttendancePopup`, `UI_UpgradeItem` |
-| `03_Sprite/Ingame`, `03_Sprite/UI/{Login,Main,Attendance,Icon}` | 스프라이트 (UI는 화면별 하위 폴더) |
-| `04_Animation` | `Capybara`/`Duck` 애니메이터 컨트롤러 + Idle 클립 |
-| `05_Audio` | BGM(`Capybara_Hot_Spring.mp3`), 클릭 효과음(`Click.wav`) |
-| `06_Font` | TMP 폰트 에셋/머티리얼 |
-| `07_Data` | 게임 데이터용 (현재 비어 있음 — ScriptableObject 등 데이터 에셋 위치로 예상) |
-
-네이밍 관례: UI 프리팹은 `UI_` 접두사, 스프라이트는 화면/용도 접두사(`Login_`, `Main_`, `Attend_`, `UI_ic_`, `Spr_deco_`)를 사용합니다.
-
-## 씬/게임 구조
-
-`GameScene`은 구분용 빈 오브젝트로 계층을 나눕니다: `--- Manger ---`, `--- Game ---`, `--- Click ---`, `--- UI ---`, `--- Sound ---`(`BGM` 포함). 매니저·게임 오브젝트·클릭 처리·UI·사운드를 각 구분선 아래에 배치하는 구조입니다.
-
-프리팹·스프라이트로 미루어 본 기획 기능:
-- 카피바라를 클릭해 데미지를 주고 `DamageFloater`로 데미지 숫자 표시
-- 재화: 골드(`UI_ic_gold`), 젬(`UI_ic_gem`) — HUD의 재화 표시
-- 스탯: DMG(클릭 데미지), DPS(자동 데미지) — `Main_StatPill_Dmg/Dps`
-- 업그레이드 목록(`UI_UpgradeItem`) — 오리, 농장, 모자, 오렌지, 온천(`UI_ic_upg_*`); 오리(`Duck`)는 자동 공격 유닛으로 추정
-- 로그인 화면(`UI_Login`, 이메일/비밀번호 입력 + 로딩 바)
-- 7일 출석 보상 팝업(`UI_AttendancePopup`, Done/Ready/Wait 셀 상태 + 7일차 특별 패널)
-
-## 주의 사항
-
-- `ProjectSettings/EditorBuildSettings.asset`의 빌드 씬 목록이 존재하지 않는 `Assets/Scenes/SampleScene.unity`를 가리키고 있습니다. 빌드 전에 `Assets/00_Scene/GameScene.unity`로 교체해야 합니다.
-- 에셋을 이동/이름 변경할 때는 `.meta` 파일을 함께 옮기거나 에디터(또는 MCP)를 통해 처리해 GUID 참조가 깨지지 않게 하세요.
-- `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `obj/`, `*.csproj`, `*.sln`은 Unity가 생성하는 파일이므로 직접 수정하지 마세요.
+- 요청받은 범위 밖의 파일을 고치지 않는다.
+- 코드를 고친 뒤에는 Unity Console에 컴파일 오류가 없는지 확인한다.
