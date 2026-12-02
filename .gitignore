@@ -98,3 +98,7 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# 린트 프로젝트 빌드 산출물
+/Tools/Lint/obj/
+/Tools/Lint/bin/

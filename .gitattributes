@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# 훅 스크립트는 Windows에서도 LF를 유지해야 sh에서 동작한다
+.husky/* text eol=lf
