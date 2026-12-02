@@ -25,6 +25,8 @@ public class GameManager : SingletonBehaviour<GameManager>
 
         // 골드를 늘린다
         _gold += amount;
+
+        Debug.Log($"Gold: {_gold}");
     }
 
     public bool TrySpendGold(double amount)
