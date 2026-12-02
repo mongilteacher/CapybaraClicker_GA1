@@ -1,0 +1,5 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Assets/01_Script 아래 스테이징된 .cs 파일만 .editorconfig 규칙으로 검사한다.
+dotnet husky run --group pre-commit

@@ -1,0 +1,19 @@
+{
+   "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+   "tasks": [
+      {
+         "name": "lint-whitespace",
+         "group": "pre-commit",
+         "command": "dotnet",
+         "args": [ "format", "whitespace", "Tools/Lint/Lint.csproj", "--verify-no-changes", "--include", "${staged}" ],
+         "include": [ "Assets/01_Script/**/*.cs" ]
+      },
+      {
+         "name": "lint-style",
+         "group": "pre-commit",
+         "command": "dotnet",
+         "args": [ "format", "style", "Tools/Lint/Lint.csproj", "--verify-no-changes", "--severity", "warn", "--include", "${staged}" ],
+         "include": [ "Assets/01_Script/**/*.cs" ]
+      }
+   ]
+}

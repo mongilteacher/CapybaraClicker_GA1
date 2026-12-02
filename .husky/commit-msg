@@ -1,0 +1,30 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# 커밋 메시지 첫 줄이 "type: 설명" 형식인지 검사한다.
+msg_file="$1"
+first_line=$(grep -v '^#' "$msg_file" | sed '/^[[:space:]]*$/d' | head -n 1)
+
+# Git이 자동으로 만드는 메시지는 통과시킨다.
+case "$first_line" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+if echo "$first_line" | grep -Eq '^(feat|fix|refactor|asset|docs|test|chore): [^[:space:]].*'; then
+  exit 0
+fi
+
+cat >&2 <<'EOF'
+커밋 메시지 형식이 올바르지 않습니다. 첫 줄은 "type: 설명" 형식이어야 합니다.
+
+  feat      기능 추가                        feat: 카피바라 클릭 구현
+  fix       버그 수정                        fix: 빈 곳을 눌러도 골드가 오르던 문제 수정
+  refactor  동작은 그대로 두고 구조 변경     refactor: 피드백을 컴포넌트로 분리
+  asset     그림, 소리, 폰트                 asset: 타이틀 배경 이미지 추가
+  docs      문서                             docs: 규칙 파일 갱신
+  test      테스트                           test: 재화 규칙 테스트 추가
+  chore     설정, 패키지 같은 그 밖의 작업   chore: 프로젝트 셋업과 규칙 추가
+EOF
+echo "" >&2
+echo "입력한 메시지: $first_line" >&2
+exit 1
