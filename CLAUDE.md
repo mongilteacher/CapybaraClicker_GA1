@@ -68,6 +68,7 @@ Unity에서 더 지키는 것:
 - 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드를 쓰지 않는다.
 - `Awake`, `Update` 같은 Unity 메서드에도 `private`을 적는다.
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
+- 함수를 나눌 때 과도하게 추상화하지 않는다. 다른 곳에서 다시 쓰지 않는 코드는 1~2단계 깊이까지만 나눈다(예: `Update` → `HandleClick`).
 
 ## 커밋 검사
 
