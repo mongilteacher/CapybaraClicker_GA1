@@ -23,7 +23,6 @@ public class Capybara : MonoBehaviour
         // 3. 피드백에 클릭 정보를 전달해 재생한다
         _feedbackContainer.PlayAll(clickInfo);
 
-        // 3. Sound
         // 4. Camera
         // 5. Damage
         // 6. Fever
