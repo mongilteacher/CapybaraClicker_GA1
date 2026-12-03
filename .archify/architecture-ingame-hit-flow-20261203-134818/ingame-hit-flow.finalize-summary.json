@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-hit-flow-20261203-134818\\candidate.json",
+    "sha256": "2b0464985b44f3877925c6e4b550445ecb0140a9ae0d95c7f9b76d2f75626138",
+    "bytes": 25306
+  },
+  "artifact": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-hit-flow-20261203-134818\\ingame-hit-flow.html",
+    "sha256": "6eba6850f7465f3c1ba7b4d50b0e1448b7b3a7eb5b834752ff7948c40f2d9603",
+    "bytes": 977042
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-hit-flow-20261203-134818\\ingame-hit-flow.finalize.json",
+    "summaryReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-hit-flow-20261203-134818\\ingame-hit-flow.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-hit-flow-20261203-134818\\ingame-hit-flow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "c968d352b12d43929d43778b3b1d5d6d95cf06f1",
+    "count": 16
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T04:48:56.487Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2885,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

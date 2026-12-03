@@ -1,0 +1,601 @@
+{
+    "schema_version":  1,
+    "diagram_type":  "architecture",
+    "meta":  {
+                 "title":  "인게임 구조: 클릭에서 골드와 연출까지",
+                 "output":  ".archify/architecture-ingame-hit-flow-20261203-134818/ingame-hit-flow.html",
+                 "quality_profile":  "showcase",
+                 "locale":  "ko",
+                 "repository":  {
+                                    "url":  "https://github.com/mongilteacher/CapybaraClicker_GA1.git",
+                                    "revision":  "c968d352b12d43929d43778b3b1d5d6d95cf06f1"
+                                },
+                 "legend":  {
+                                "entries":  {
+                                                "external":  {
+                                                                 "label":  "입력 장치"
+                                                             },
+                                                "backend":  {
+                                                                "label":  "게임 로직"
+                                                            },
+                                                "database":  {
+                                                                 "label":  "상태 보관 매니저"
+                                                             },
+                                                "frontend":  {
+                                                                 "label":  "화면 표시"
+                                                             },
+                                                "cloud":  {
+                                                              "label":  "피드백 구현 (저수준)"
+                                                          },
+                                                "security":  {
+                                                                 "label":  "인터페이스 (추상화)"
+                                                             },
+                                                "messagebus":  {
+                                                                   "label":  "오브젝트 풀"
+                                                               }
+                                            }
+                            }
+             },
+    "components":  [
+                       {
+                           "id":  "pointer",
+                           "type":  "external",
+                           "label":  "플레이어 터치",
+                           "sublabel":  "Pointer.current",
+                           "icon":  "person",
+                           "explanation":  "신형 Input System의 Pointer.current에서 이번 프레임에 손을 뗐는지(press.wasReleasedThisFrame)를 확인한다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Click/Clicker.cs",
+                                               "line":  14,
+                                               "end_line":  20
+                                           }
+                                       ],
+                           "pos":  [
+                                       40,
+                                       60
+                                   ],
+                           "size":  [
+                                        130,
+                                        60
+                                    ]
+                       },
+                       {
+                           "id":  "clicker",
+                           "type":  "backend",
+                           "label":  "Clicker",
+                           "sublabel":  "손 클릭",
+                           "tag":  "Manual",
+                           "explanation":  "손을 뗀 화면 좌표를 월드 좌표로 바꾸고 Physics2D.OverlapPoint로 콜라이더를 찾는다. 그 콜라이더에 Capybara가 있으면 GameManager.ClickPower를 대미지로 Hit을 호출한다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Click/Clicker.cs",
+                                               "line":  14,
+                                               "end_line":  38
+                                           }
+                                       ],
+                           "pos":  [
+                                       260,
+                                       60
+                                   ],
+                           "size":  [
+                                        150,
+                                        60
+                                    ]
+                       },
+                       {
+                           "id":  "auto",
+                           "type":  "backend",
+                           "label":  "AutoClicker",
+                           "sublabel":  "오리 자동 공격",
+                           "tag":  "Auto",
+                           "explanation":  "Awake에서 씬의 Capybara를 찾아 두고, Update마다 시간을 쌓아 _interval(기본 1초)이 차면 GameManager.AutoPower를 대미지로 카피바라 위치에 Hit을 호출한다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Click/AutoClicker.cs",
+                                               "line":  11,
+                                               "end_line":  42
+                                           }
+                                       ],
+                           "pos":  [
+                                       470,
+                                       60
+                                   ],
+                           "size":  [
+                                        150,
+                                        60
+                                    ]
+                       },
+                       {
+                           "id":  "capybara",
+                           "type":  "backend",
+                           "label":  "Capybara.Hit()",
+                           "sublabel":  "ClickInfo 생성 후 둘로 나눔",
+                           "emphasis":  true,
+                           "explanation":  "대미지·맞은 위치·클릭 종류로 ClickInfo를 만들고, 먼저 GameManager.AddGold로 골드를 올린 뒤 FeedbackContainer.PlayAll로 연출을 재생한다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Capybara/Capybara.cs",
+                                               "line":  10,
+                                               "end_line":  30
+                                           }
+                                       ],
+                           "pos":  [
+                                       300,
+                                       220
+                                   ],
+                           "size":  [
+                                        200,
+                                        70
+                                    ]
+                       },
+                       {
+                           "id":  "gm",
+                           "type":  "database",
+                           "label":  "GameManager",
+                           "sublabel":  "골드·젬 보관 싱글톤",
+                           "explanation":  "AddGold는 0 이하를 무시하고 _gold를 늘린 뒤 OnCurrencyChanged 이벤트를 발행한다. 누가 듣는지는 모른다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Outgame/GameManager.cs",
+                                               "line":  19,
+                                               "end_line":  35
+                                           }
+                                       ],
+                           "pos":  [
+                                       40,
+                                       420
+                                   ],
+                           "size":  [
+                                        170,
+                                        64
+                                    ]
+                       },
+                       {
+                           "id":  "uicur",
+                           "type":  "frontend",
+                           "label":  "UI_Currency",
+                           "sublabel":  "골드·젬 텍스트",
+                           "explanation":  "Start에서 OnCurrencyChanged에 Refresh를 구독하고 OnDestroy에서 해제한다. Refresh는 GameManager의 Gold·Gem을 읽어 TMP 텍스트를 갱신한다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/UI/Currency/UI_Currency.cs",
+                                               "line":  10,
+                                               "end_line":  33
+                                           }
+                                       ],
+                           "pos":  [
+                                       40,
+                                       600
+                                   ],
+                           "size":  [
+                                        170,
+                                        64
+                                    ]
+                       },
+                       {
+                           "id":  "container",
+                           "type":  "backend",
+                           "label":  "FeedbackContainer",
+                           "sublabel":  "IFeedback만 알고 있음",
+                           "explanation":  "Awake에서 GetComponentsInChildren\u003cIFeedback\u003e()으로 자식 피드백을 IFeedback 배열로 모은다. PlayAll은 구체 클래스 이름을 모른 채 각 IFeedback.Play(clickInfo)를 호출한다. 새 피드백을 추가해도 이 클래스는 바뀌지 않는다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/FeedbackContainer.cs",
+                                               "end_line":  21,
+                                               "line":  6
+                                           }
+                                       ],
+                           "pos":  [
+                                       300,
+                                       420
+                                   ],
+                           "size":  [
+                                        170,
+                                        120
+                                    ]
+                       },
+                       {
+                           "id":  "ifeedback",
+                           "type":  "security",
+                           "label":  "IFeedback",
+                           "sublabel":  "Play(ClickInfo)",
+                           "tag":  "interface",
+                           "explanation":  "추상화(인터페이스). 고수준인 FeedbackContainer와 저수준인 피드백 6개가 모두 이 인터페이스에 의존한다. 의존성 역전 원칙(DIP)의 중심이다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/IFeedback.cs",
+                                               "end_line":  4,
+                                               "line":  1
+                                           }
+                                       ],
+                           "pos":  [
+                                       560,
+                                       450
+                                   ],
+                           "size":  [
+                                        140,
+                                        60
+                                    ]
+                       },
+                       {
+                           "id":  "scale",
+                           "type":  "cloud",
+                           "label":  "ScaleFeedback",
+                           "sublabel":  "움찔 DOPunchScale",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/ScaleFeedback.cs",
+                                               "line":  12,
+                                               "end_line":  18
+                                           },
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/ScaleFeedback.cs",
+                                               "end_line":  4,
+                                               "line":  4
+                                           }
+                                       ],
+                           "pos":  [
+                                       760,
+                                       330
+                                   ],
+                           "size":  [
+                                        160,
+                                        56
+                                    ]
+                       },
+                       {
+                           "id":  "flash",
+                           "type":  "cloud",
+                           "label":  "FlashFeedback",
+                           "sublabel":  "빨갛게 번쩍임",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/FlashFeedback.cs",
+                                               "line":  19,
+                                               "end_line":  24
+                                           },
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/FlashFeedback.cs",
+                                               "end_line":  4,
+                                               "line":  4
+                                           }
+                                       ],
+                           "pos":  [
+                                       760,
+                                       410
+                                   ],
+                           "size":  [
+                                        160,
+                                        56
+                                    ]
+                       },
+                       {
+                           "id":  "sound",
+                           "type":  "cloud",
+                           "label":  "SoundFeedback",
+                           "sublabel":  "피치 랜덤 효과음",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/SoundFeedback.cs",
+                                               "line":  13,
+                                               "end_line":  17
+                                           },
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/SoundFeedback.cs",
+                                               "end_line":  4,
+                                               "line":  4
+                                           }
+                                       ],
+                           "pos":  [
+                                       760,
+                                       490
+                                   ],
+                           "size":  [
+                                        160,
+                                        56
+                                    ]
+                       },
+                       {
+                           "id":  "shake",
+                           "type":  "cloud",
+                           "label":  "CameraShakeFeedback",
+                           "sublabel":  "Manual일 때만 흔들기",
+                           "explanation":  "ClickType이 Manual이 아니면 바로 돌아간다. 그래서 오리의 자동 공격은 카메라를 흔들지 않는다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/CameraShakeFeedback.cs",
+                                               "line":  30,
+                                               "end_line":  50
+                                           },
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/CameraShakeFeedback.cs",
+                                               "end_line":  5,
+                                               "line":  5
+                                           }
+                                       ],
+                           "pos":  [
+                                       760,
+                                       570
+                                   ],
+                           "size":  [
+                                        160,
+                                        56
+                                    ]
+                       },
+                       {
+                           "id":  "dmgfb",
+                           "type":  "cloud",
+                           "label":  "DamageFloaterFeedback",
+                           "sublabel":  "랜덤 오프셋 숫자",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/DamageFloaterFeedback.cs",
+                                               "line":  13,
+                                               "end_line":  29
+                                           },
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/DamageFloaterFeedback.cs",
+                                               "end_line":  4,
+                                               "line":  4
+                                           }
+                                       ],
+                           "pos":  [
+                                       760,
+                                       730
+                                   ],
+                           "size":  [
+                                        160,
+                                        56
+                                    ]
+                       },
+                       {
+                           "id":  "effect",
+                           "type":  "cloud",
+                           "label":  "EffectFeedback",
+                           "sublabel":  "파티클 재생",
+                           "explanation":  "팩토리에서 파티클을 꺼내 Clear 후 Play하고, duration + startLifetime 뒤에 Release(effect, delay)로 반납한다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/EffectFeedback.cs",
+                                               "line":  12,
+                                               "end_line":  33
+                                           },
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/Feedback/EffectFeedback.cs",
+                                               "end_line":  4,
+                                               "line":  4
+                                           }
+                                       ],
+                           "pos":  [
+                                       760,
+                                       650
+                                   ],
+                           "size":  [
+                                        160,
+                                        56
+                                    ]
+                       },
+                       {
+                           "id":  "factory",
+                           "type":  "messagebus",
+                           "label":  "ObjectFactory",
+                           "sublabel":  "LeanPool 꺼내기·반납",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Core/ObjectFactory.cs",
+                                               "line":  5,
+                                               "end_line":  24
+                                           }
+                                       ],
+                           "pos":  [
+                                       1030,
+                                       690
+                                   ],
+                           "size":  [
+                                        140,
+                                        60
+                                    ]
+                       },
+                       {
+                           "id":  "floater",
+                           "type":  "frontend",
+                           "label":  "DamageFloater",
+                           "sublabel":  "+대미지 튀고·뜨고·흐려짐",
+                           "explanation":  "Manual은 흰색·큰 글자, Auto는 하늘색·작은 글자로 표시한다. DOTween Sequence가 끝나면 onFinished 콜백(ObjectFactory.Release)을 호출한다.",
+                           "sources":  [
+                                           {
+                                               "path":  "Assets/01_Script/Ingame/DamageFloater/DamageFloater.cs",
+                                               "line":  27,
+                                               "end_line":  51
+                                           }
+                                       ],
+                           "pos":  [
+                                       1030,
+                                       840
+                                   ],
+                           "size":  [
+                                        140,
+                                        64
+                                    ]
+                       }
+                   ],
+    "boundaries":  [
+                       {
+                           "kind":  "region",
+                           "label":  "입력: 누가 때리나",
+                           "wraps":  [
+                                         "clicker",
+                                         "auto"
+                                     ]
+                       },
+                       {
+                           "kind":  "region",
+                           "label":  "골드 흐름",
+                           "wraps":  [
+                                         "gm",
+                                         "uicur"
+                                     ]
+                       },
+                       {
+                           "kind":  "region",
+                           "label":  "연출 흐름",
+                           "wraps":  [
+                                         "container",
+                                         "ifeedback",
+                                         "scale",
+                                         "flash",
+                                         "sound",
+                                         "shake",
+                                         "dmgfb",
+                                         "effect",
+                                         "factory",
+                                         "floater"
+                                     ]
+                       }
+                   ],
+    "connections":  [
+                        {
+                            "id":  "touch-release",
+                            "from":  "pointer",
+                            "to":  "clicker",
+                            "label":  "손 뗌 감지"
+                        },
+                        {
+                            "id":  "manual-hit",
+                            "from":  "clicker",
+                            "to":  "capybara",
+                            "label":  "호출 Hit(ClickPower)",
+                            "variant":  "emphasis"
+                        },
+                        {
+                            "id":  "auto-hit",
+                            "from":  "auto",
+                            "to":  "capybara",
+                            "label":  "호출 Hit(AutoPower)",
+                            "variant":  "emphasis"
+                        },
+                        {
+                            "id":  "add-gold",
+                            "from":  "capybara",
+                            "to":  "gm",
+                            "label":  "① 호출 AddGold"
+                        },
+                        {
+                            "id":  "currency-event",
+                            "from":  "gm",
+                            "to":  "uicur",
+                            "label":  "이벤트 OnCurrencyChanged",
+                            "variant":  "dashed"
+                        },
+                        {
+                            "id":  "play-all",
+                            "from":  "capybara",
+                            "to":  "container",
+                            "label":  "② 호출 PlayAll"
+                        },
+                        {
+                            "id":  "call-iface",
+                            "from":  "container",
+                            "to":  "ifeedback",
+                            "label":  "호출 Play",
+                            "variant":  "emphasis"
+                        },
+                        {
+                            "id":  "impl-scale",
+                            "from":  "scale",
+                            "to":  "ifeedback",
+                            "variant":  "security"
+                        },
+                        {
+                            "id":  "impl-flash",
+                            "from":  "flash",
+                            "to":  "ifeedback",
+                            "variant":  "security"
+                        },
+                        {
+                            "id":  "impl-sound",
+                            "from":  "sound",
+                            "to":  "ifeedback",
+                            "variant":  "security"
+                        },
+                        {
+                            "id":  "impl-shake",
+                            "from":  "shake",
+                            "to":  "ifeedback",
+                            "variant":  "security"
+                        },
+                        {
+                            "id":  "impl-effect",
+                            "from":  "effect",
+                            "to":  "ifeedback",
+                            "variant":  "security"
+                        },
+                        {
+                            "id":  "impl-dmgfb",
+                            "from":  "dmgfb",
+                            "to":  "ifeedback",
+                            "variant":  "security"
+                        },
+                        {
+                            "id":  "dmg-create",
+                            "from":  "dmgfb",
+                            "to":  "factory",
+                            "label":  "꺼내기"
+                        },
+                        {
+                            "id":  "effect-create",
+                            "from":  "effect",
+                            "to":  "factory",
+                            "label":  "꺼내기·반납"
+                        },
+                        {
+                            "id":  "factory-floater",
+                            "from":  "factory",
+                            "to":  "floater",
+                            "label":  "Show 후 반납"
+                        }
+                    ],
+    "cards":  [
+                  {
+                      "dot":  "emerald",
+                      "title":  "선 읽는 법",
+                      "items":  [
+                                    "실선 = 메서드 호출 (호출하는 쪽 → 받는 쪽)",
+                                    "점선 = 이벤트 발행 → 구독자 (옵저버 패턴)",
+                                    "분홍 선 = 인터페이스 구현 (구현 클래스 → IFeedback)",
+                                    "굵은 선 = 주요 흐름"
+                                ]
+                  },
+                  {
+                      "dot":  "cyan",
+                      "title":  "골드 흐름",
+                      "items":  [
+                                    "Hit()이 먼저 GameManager.AddGold(damage)를 호출",
+                                    "AddGold가 OnCurrencyChanged를 발행",
+                                    "UI_Currency는 Start에서 += Refresh로 구독, OnDestroy에서 해제",
+                                    "Refresh가 Gold·Gem을 읽어 텍스트를 갱신"
+                                ]
+                  },
+                  {
+                      "dot":  "rose",
+                      "title":  "연출 흐름",
+                      "items":  [
+                                    "Hit()이 이어서 FeedbackContainer.PlayAll(clickInfo) 호출",
+                                    "자식 IFeedback 6개가 같은 ClickInfo를 받음",
+                                    "CameraShake는 Manual일 때만, DamageFloater는 Manual/Auto 색·크기가 다름",
+                                    "대미지 숫자와 파티클은 ObjectFactory(LeanPool)로 꺼내고 반납"
+                                ]
+                  },
+                  {
+                      "dot":  "amber",
+                      "title":  "DIP: 의존성 역전",
+                      "items":  [
+                                    "FeedbackContainer(고수준)는 IFeedback 배열만 들고 Play만 호출",
+                                    "피드백 6개(저수준)는 IFeedback을 구현해 같은 추상화에 의존",
+                                    "두 쪽 화살표가 모두 IFeedback을 향함: 구체 클래스끼리 직접 연결이 없음",
+                                    "새 피드백은 IFeedback 구현 + 자식에 붙이기만 하면 됨 (Container 수정 없음)"
+                                ]
+                  }
+              ]
+}
