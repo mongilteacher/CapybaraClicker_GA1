@@ -4,7 +4,7 @@ using UnityEngine;
 public class DamageFloaterFeedback : MonoBehaviour, IFeedback
 {
     [Header("참조")]
-    [SerializeField] private DamageFloaterFactory _factory;
+    [SerializeField] private DamageFloater _floaterPrefab;
 
     [Header("랜덤 오프셋")]
     [SerializeField] private float _offsetX = 0.3f;
@@ -12,10 +12,10 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
 
     public void Play(ClickInfo clickInfo)
     {
-        // 1. 팩토리가 비어 있으면 조용히 넘기지 않고 알린다
-        if (_factory == null)
+        // 1. 프리팹이 비어 있으면 조용히 넘기지 않고 알린다
+        if (_floaterPrefab == null)
         {
-            Debug.LogError("DamageFloaterFeedback: DamageFloaterFactory가 연결되지 않았습니다.", this);
+            Debug.LogError("DamageFloaterFeedback: DamageFloater 프리팹이 연결되지 않았습니다.", this);
             return;
         }
 
@@ -24,12 +24,7 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
         ClickInfo offsetInfo = new ClickInfo(clickInfo.Damage, clickInfo.HitPosition + offset, clickInfo.ClickType);
 
         // 3. 팩토리에서 플로터를 받아 연출을 시작하고, 끝나면 팩토리로 반납한다
-        DamageFloater floater = _factory.Create(offsetInfo.HitPosition);
-        if (floater == null)
-        {
-            return;
-        }
-
-        floater.Show(offsetInfo, _factory.Release);
+        DamageFloater floater = ObjectFactory.Create(_floaterPrefab, offsetInfo.HitPosition);
+        floater.Show(offsetInfo, ObjectFactory.Release);
     }
 }
