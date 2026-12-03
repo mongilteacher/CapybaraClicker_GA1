@@ -1,8 +1,9 @@
+using System;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// 대미지 숫자를 띄워 튀어나오고, 떠오르고, 흐려진 뒤 스스로 사라지는 플로터
+// 대미지 숫자를 띄워 튀어나오고, 떠오르고, 흐려진 뒤 끝났음을 알리는 플로터
 public class DamageFloater : MonoBehaviour
 {
     [Header("참조")]
@@ -23,7 +24,7 @@ public class DamageFloater : MonoBehaviour
 
     private Sequence _sequence;
 
-    public void Show(ClickInfo clickInfo)
+    public void Show(ClickInfo clickInfo, Action<DamageFloater> onFinished)
     {
         // 1. 클릭 종류에 따라 색과 크기를 정한다
         bool isManual = clickInfo.ClickType == ClickType.Manual;
@@ -45,13 +46,13 @@ public class DamageFloater : MonoBehaviour
         _sequence.Insert(0f, transform.DOMoveY(clickInfo.HitPosition.y + _riseDistance, _riseDuration));
         _sequence.Insert(_fadeStartTime, _damageText.DOFade(0f, _riseDuration - _fadeStartTime));
 
-        // 5. 끝나면 오브젝트를 지운다
-        _sequence.OnComplete(() => Destroy(gameObject));
+        // 5. 끝나면 반납을 맡은 쪽에 알린다
+        _sequence.OnComplete(() => onFinished?.Invoke(this));
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        // 오브젝트가 먼저 사라지면 남은 Tween을 끊는다
+        // 풀로 돌아가거나 사라지면 남은 Tween을 끊는다
         _sequence?.Kill();
     }
 }

@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// 맞은 자리에 랜덤한 오프셋을 더해 대미지 플로터를 생성하는 피드백
+// 맞은 자리에 랜덤한 오프셋을 더해 팩토리로 대미지 플로터를 띄우는 피드백
 public class DamageFloaterFeedback : MonoBehaviour, IFeedback
 {
     [Header("참조")]
-    [SerializeField] private DamageFloater _floaterPrefab;
+    [SerializeField] private DamageFloaterFactory _factory;
 
     [Header("랜덤 오프셋")]
     [SerializeField] private float _offsetX = 0.3f;
@@ -12,10 +12,10 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
 
     public void Play(ClickInfo clickInfo)
     {
-        // 1. 프리팹이 비어 있으면 조용히 넘기지 않고 알린다
-        if (_floaterPrefab == null)
+        // 1. 팩토리가 비어 있으면 조용히 넘기지 않고 알린다
+        if (_factory == null)
         {
-            Debug.LogError("DamageFloaterFeedback: DamageFloater 프리팹이 연결되지 않았습니다.", this);
+            Debug.LogError("DamageFloaterFeedback: DamageFloaterFactory가 연결되지 않았습니다.", this);
             return;
         }
 
@@ -23,8 +23,13 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
         Vector2 offset = new Vector2(Random.Range(-_offsetX, _offsetX), Random.Range(-_offsetY, _offsetY));
         ClickInfo offsetInfo = new ClickInfo(clickInfo.Damage, clickInfo.HitPosition + offset, clickInfo.ClickType);
 
-        // 3. 플로터를 만들고 연출을 시작한다
-        DamageFloater floater = Instantiate(_floaterPrefab);
-        floater.Show(offsetInfo);
+        // 3. 팩토리에서 플로터를 받아 연출을 시작하고, 끝나면 팩토리로 반납한다
+        DamageFloater floater = _factory.Create(offsetInfo.HitPosition);
+        if (floater == null)
+        {
+            return;
+        }
+
+        floater.Show(offsetInfo, _factory.Release);
     }
 }
