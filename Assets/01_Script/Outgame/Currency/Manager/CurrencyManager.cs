@@ -9,12 +9,12 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
     // A: Add
     // D: Delete
 
-    private readonly double[] _balances = new double[(int)CurrencyType.Count];
+    private readonly Currency[] _balances = new Currency[(int)CurrencyType.Count];
 
     // 잔액을 저장하고 불러오는 저장소 (어디에 저장하는지는 몰라도 된다)
     private ICurrencyRepository _repository;
 
-    public double Get(CurrencyType type) => _balances[(int)type];
+    public Currency Get(CurrencyType type) => _balances[(int)type];
 
 
     // 골드나 젬이 바뀌면 알린다 (매니저는 누가 듣는지 모른다)
@@ -40,37 +40,39 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
         }
     }
 
-    public void Add(CurrencyType type, double amount)
+    public void Add(Currency amount)
     {
-        // 음수는 받지 않는다
-        if (amount <= 0)
+        // 0이면 바뀔 것이 없다 (음수는 Currency가 만들 때 막는다)
+        if (amount.IsZero)
         {
             return;
         }
 
-        // 재화를 늘린다
-        _balances[(int)type] += amount;
+        // 같은 종류의 잔액에 더한다
+        int index = (int)amount.Type;
+        _balances[index] += amount;
 
         // 바뀐 잔액을 저장한다
-        _repository.Save(type, _balances[(int)type]);
+        _repository.Save(_balances[index]);
 
         // 바뀌었음을 알린다
         OnCurrencyChanged?.Invoke();
     }
 
-    public bool TrySpend(CurrencyType type, double amount)
+    public bool TrySpend(Currency cost)
     {
-        // 음수이거나 골드가 모자라면 쓰지 않는다
-        if (amount < 0 || Get(type) < amount)
+        // 잔액이 모자라면 쓰지 않는다
+        int index = (int)cost.Type;
+        if (_balances[index] < cost)
         {
             return false;
         }
 
-        // 재화를 줄인다
-        _balances[(int)type] -= amount;
+        // 같은 종류의 잔액에서 뺀다
+        _balances[index] -= cost;
 
         // 바뀐 잔액을 저장한다
-        _repository.Save(type, _balances[(int)type]);
+        _repository.Save(_balances[index]);
 
         // 바뀌었음을 알린다
         OnCurrencyChanged?.Invoke();
