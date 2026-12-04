@@ -13,7 +13,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     private IUpgradeRepository _repository;
 
     // 업그레이드 레벨이 오르면 알린다 (매니저는 누가 듣는지 모른다)
-    public event Action<Upgrade> OnUpgradeChanged;
+    public event Action<IReadOnlyUpgrade> OnUpgradeChanged;
 
     protected override void Awake()
     {
@@ -77,7 +77,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         * (1 + _upgrades[UpgradeType.AutoPercent].Effect / 100)
         * (1 + _upgrades[UpgradeType.AllPercent].Effect / 100);
 
-    public Upgrade Get(UpgradeType type)
+    public IReadOnlyUpgrade Get(UpgradeType type)
     {
         // 종류로 Upgrade를 돌려준다
         return _upgrades[type];
