@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-stacked-structure-20261204-151259\\candidate.json",
+    "sha256": "95a16787077f578d2756db2e5cfba326eca4921d6c4be084074b747a9c0efbf1",
+    "bytes": 12220
+  },
+  "artifact": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-stacked-structure-20261204-151259\\structure.html",
+    "sha256": "4e462f896cbe4d379f0b518ba9f883c2c6e5d0b7b0b8ee87805c107f6ce1c236",
+    "bytes": 988070
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-stacked-structure-20261204-151259\\structure.finalize.json",
+    "summaryReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-stacked-structure-20261204-151259\\structure.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-stacked-structure-20261204-151259\\structure.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "c0838bc9938192b0973c504eb3a3883e6d17907e",
+    "count": 16
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T06:06:32.251Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3351,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 7
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "ui-upgrade-usecase",
+            "from": "ui_upgrade",
+            "to": "purchase",
+            "label": "CanExecute·Execute",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade_manager",
+            "label": "ClickPower",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            204,
+            272
+          ]
+        },
+        {
+          "left": {
+            "id": "ui-upgrade-get",
+            "from": "ui_upgrade",
+            "to": "upgrade_manager",
+            "label": "Get",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "purchase-cm",
+            "from": "purchase",
+            "to": "currency_manager",
+            "label": "Get·TrySpend",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            405,
+            448
+          ]
+        },
+        {
+          "left": {
+            "id": "ui-upgrade-sub",
+            "from": "ui_upgrade",
+            "to": "upgrade_manager",
+            "label": "구독",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "purchase-cm",
+            "from": "purchase",
+            "to": "currency_manager",
+            "label": "Get·TrySpend",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            419,
+            448
+          ]
+        },
+        {
+          "left": {
+            "id": "ui-upgrade-sub-currency",
+            "from": "ui_upgrade",
+            "to": "currency_manager",
+            "label": "구독",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "right": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            464,
+            432
+          ]
+        },
+        {
+          "left": {
+            "id": "purchase-cm",
+            "from": "purchase",
+            "to": "currency_manager",
+            "label": "Get·TrySpend",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "right": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade_manager",
+            "label": "ClickPower",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            346,
+            448
+          ]
+        },
+        {
+          "left": {
+            "id": "purchase-cm",
+            "from": "purchase",
+            "to": "currency_manager",
+            "label": "Get·TrySpend",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "right": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            464,
+            448
+          ]
+        },
+        {
+          "left": {
+            "id": "capybara-add",
+            "from": "capybara",
+            "to": "currency_manager",
+            "label": "Add",
+            "collectionIndex": 18,
+            "artifactIndex": 19
+          },
+          "right": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            549.143593539449,
+            412
+          ]
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "hints": [
+      "ui_upgrade → purchase crosses clicker → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ui_upgrade → upgrade_manager crosses purchase → currency_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ui_upgrade → currency_manager crosses autoclicker → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "purchase → currency_manager crosses clicker → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "purchase → currency_manager crosses autoclicker → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "capybara → currency_manager crosses autoclicker → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

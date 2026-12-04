@@ -1,0 +1,1206 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-04T06:06:47.970Z",
+  "specification": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\candidate.json",
+    "sha256": "f24bca8a7dd0614a21fb9c2b427a822f4bfbbace04f04502741c81d5dddf711a",
+    "bytes": 11118
+  },
+  "artifact": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+    "sha256": "ae5ada14be1467dd10e97f93c9c455a79a4b5602a454089205a53258706022ee",
+    "bytes": 985025
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\mongi\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\candidate.json",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "f24bca8a7dd0614a21fb9c2b427a822f4bfbbace04f04502741c81d5dddf711a",
+          "bytes": 11118
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 745,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\mongi\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\candidate.json",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "5ea05c27-77a5-4075-89f7-2fe2cdc9c003",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\candidate.json",
+        "output": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+        "specification": {
+          "sha256": "f24bca8a7dd0614a21fb9c2b427a822f4bfbbace04f04502741c81d5dddf711a",
+          "bytes": 11118
+        },
+        "artifact": {
+          "sha256": "ae5ada14be1467dd10e97f93c9c455a79a4b5602a454089205a53258706022ee",
+          "bytes": 985025
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/mongilteacher/CapybaraClicker_GA1",
+          "revision": "c0838bc9938192b0973c504eb3a3883e6d17907e",
+          "references": 16
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 142,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\mongi\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+        "artifact": {
+          "sha256": "ae5ada14be1467dd10e97f93c9c455a79a4b5602a454089205a53258706022ee",
+          "bytes": 985025
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 3,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 9,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.5,
+            "maxBends": 3,
+            "routesOverSuggestedBends": 2,
+            "maxStretch": 1.093,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 200,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "ui-upgrade-sub-currency",
+                  "from": "ui_upgrade",
+                  "to": "currency_manager",
+                  "label": "구독",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "right": {
+                  "id": "purchase-um",
+                  "from": "purchase",
+                  "to": "upgrade_manager",
+                  "label": "Get·TryLevelUp",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "point": [
+                  947,
+                  235
+                ]
+              },
+              {
+                "left": {
+                  "id": "um-spec",
+                  "from": "upgrade_manager",
+                  "to": "spec_table",
+                  "label": "기획 값",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "right": {
+                  "id": "um-repo",
+                  "from": "upgrade_manager",
+                  "to": "iupgrade_repo",
+                  "label": "LoadLevel·Save",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "point": [
+                  723,
+                  384
+                ],
+                "sharedNode": "upgrade_manager"
+              },
+              {
+                "left": {
+                  "id": "clicker-power",
+                  "from": "clicker",
+                  "to": "upgrade_manager",
+                  "label": "ClickPower",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "right": {
+                  "id": "auto-power",
+                  "from": "autoclicker",
+                  "to": "upgrade_manager",
+                  "label": "AutoPower",
+                  "collectionIndex": 20,
+                  "artifactIndex": 21
+                },
+                "point": [
+                  620,
+                  321
+                ],
+                "sharedNode": "upgrade_manager"
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "um-repo",
+                  "from": "upgrade_manager",
+                  "to": "iupgrade_repo",
+                  "label": "LoadLevel·Save",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "bends": 3,
+                "stretch": 1.093
+              },
+              {
+                "relationship": {
+                  "id": "auto-power",
+                  "from": "autoclicker",
+                  "to": "upgrade_manager",
+                  "label": "AutoPower",
+                  "collectionIndex": 20,
+                  "artifactIndex": 21
+                },
+                "bends": 3,
+                "stretch": 1.061
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 40,
+            "emptyTopRatio": 0.058,
+            "occupiedTop": 40,
+            "viewBoxTop": 0,
+            "canvasHeight": 684,
+            "typicalNodeHeight": 64,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1084.090909090909,
+            "actualBudgetPx": 1084.090909090909,
+            "actualReaderWidth": 1114.090909090909,
+            "desiredReaderWidth": 1114.090909090909,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "um-upgrade",
+              "from": "upgrade_manager",
+              "to": "upgrade"
+            },
+            "minimumSourceTextPx": 8.8,
+            "minimumProjectedTextPx": 7.5,
+            "semanticTextCount": 53
+          },
+          "issues": [
+            {
+              "severity": "info",
+              "code": "composition/label-arrowhead-mask",
+              "label": "구현",
+              "labelRelationship": {
+                "id": "pp-currency-impl",
+                "from": "pp_currency",
+                "to": "icurrency_repo",
+                "label": "구현",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "pp-currency-impl",
+                "from": "pp_currency",
+                "to": "icurrency_repo",
+                "label": "구현",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "labelRect": {
+                "x": 243,
+                "y": 564,
+                "width": 30,
+                "height": 14
+              },
+              "detail": "Label \"구현\" covers an arrowhead of relationship id \"pp-currency-impl\" (\"pp_currency\" -> \"icurrency_repo\")."
+            },
+            {
+              "severity": "info",
+              "code": "composition/label-arrowhead-mask",
+              "label": "구현",
+              "labelRelationship": {
+                "id": "upgrade-impl",
+                "from": "upgrade",
+                "to": "ireadonly",
+                "label": "구현",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "upgrade-impl",
+                "from": "upgrade",
+                "to": "ireadonly",
+                "label": "구현",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "labelRect": {
+                "x": 1045,
+                "y": 436,
+                "width": 30,
+                "height": 14
+              },
+              "detail": "Label \"구현\" covers an arrowhead of relationship id \"upgrade-impl\" (\"upgrade\" -> \"ireadonly\")."
+            },
+            {
+              "severity": "info",
+              "code": "composition/label-arrowhead-mask",
+              "label": "구현",
+              "labelRelationship": {
+                "id": "pp-upgrade-impl",
+                "from": "pp_upgrade",
+                "to": "iupgrade_repo",
+                "label": "구현",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "pp-upgrade-impl",
+                "from": "pp_upgrade",
+                "to": "iupgrade_repo",
+                "label": "구현",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "labelRect": {
+                "x": 805,
+                "y": 564,
+                "width": 30,
+                "height": 14
+              },
+              "detail": "Label \"구현\" covers an arrowhead of relationship id \"pp-upgrade-impl\" (\"pp_upgrade\" -> \"iupgrade_repo\")."
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "5ea05c27-77a5-4075-89f7-2fe2cdc9c003"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1619,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\mongi\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "5ea05c27-77a5-4075-89f7-2fe2cdc9c003",
+        "artifact": {
+          "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+          "sha256": "ae5ada14be1467dd10e97f93c9c455a79a4b5602a454089205a53258706022ee",
+          "bytes": 985025
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 724,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1481,
+              "diagramWidth": 1451,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1629,
+              "diagramWidth": 1599,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1006,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 724,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1481,
+              "diagramWidth": 1451,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1629,
+              "diagramWidth": 1599,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1006,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 724,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1481,
+              "diagramWidth": 1451,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1629,
+              "diagramWidth": 1599,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1006,
+                "cardsPx": 0,
+                "viewBoxHeight": 684
+              },
+              "viewBoxWidth": 1272,
+              "minimumProjectedNodeTextPx": 8.8,
+              "minimumProjectedNonEdgeTextPx": 10,
+              "minimumProjectedEdgeTextPx": 8.8,
+              "minimumProjectedNodeText": "생성·TryLevelUp",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "um-upgrade",
+                "from": "upgrade_manager",
+                "to": "upgrade"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "currency-upgrade.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.finalize.json",
+    "summaryReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "c0838bc9938192b0973c504eb3a3883e6d17907e",
+    "count": 16
+  },
+  "finishedAt": "2026-12-04T06:06:51.181Z",
+  "durationMs": 3210,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T06:06:32.251Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

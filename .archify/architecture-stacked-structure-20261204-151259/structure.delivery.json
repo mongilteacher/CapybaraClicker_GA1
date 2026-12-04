@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cab377e0-1d01-4fc4-b2dd-916f4891cb30",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-stacked-structure-20261204-151259\\candidate.json",
+  "output": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-stacked-structure-20261204-151259\\structure.html",
+  "specification": {
+    "sha256": "95a16787077f578d2756db2e5cfba326eca4921d6c4be084074b747a9c0efbf1",
+    "bytes": 12220
+  },
+  "artifact": {
+    "sha256": "4e462f896cbe4d379f0b518ba9f883c2c6e5d0b7b0b8ee87805c107f6ce1c236",
+    "bytes": 988070
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-ui-currency-upgrade-20261204-151049\\candidate.json",
+    "sha256": "ccc6fb4abd3f383c6a3febcfb818d93ddc53aa724cb5196536004a283056dab5",
+    "bytes": 12132
+  },
+  "artifact": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-ui-currency-upgrade-20261204-151049\\structure.html",
+    "sha256": "1a0af50cfeef271de5eab5a5b0e6f80e434ce50d7d0c91a3f301c62607d273c2",
+    "bytes": 989381
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-ui-currency-upgrade-20261204-151049\\structure.finalize.json",
+    "summaryReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-ui-currency-upgrade-20261204-151049\\structure.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-ui-currency-upgrade-20261204-151049\\structure.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "c0838bc9938192b0973c504eb3a3883e6d17907e",
+    "count": 16
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T06:06:32.251Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2903,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 8,
+      "routesOverSuggestedBends": 5
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "ui-upgrade-get",
+            "from": "ui_upgrade",
+            "to": "upgrade_manager",
+            "label": "Get",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "purchase-cm",
+            "from": "purchase",
+            "to": "currency_manager",
+            "label": "Get·TrySpend",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            1020,
+            109
+          ]
+        },
+        {
+          "left": {
+            "id": "ui-upgrade-get",
+            "from": "ui_upgrade",
+            "to": "upgrade_manager",
+            "label": "Get",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade_manager",
+            "label": "ClickPower",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            1020,
+            174
+          ],
+          "sharedNode": "upgrade_manager"
+        },
+        {
+          "left": {
+            "id": "ui-upgrade-sub",
+            "from": "ui_upgrade",
+            "to": "upgrade_manager",
+            "label": "구독",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "purchase-cm",
+            "from": "purchase",
+            "to": "currency_manager",
+            "label": "Get·TrySpend",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            801.0333704529043,
+            223
+          ]
+        },
+        {
+          "left": {
+            "id": "ui-upgrade-sub",
+            "from": "ui_upgrade",
+            "to": "upgrade_manager",
+            "label": "구독",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade_manager",
+            "label": "ClickPower",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            801,
+            174
+          ],
+          "sharedNode": "upgrade_manager"
+        },
+        {
+          "left": {
+            "id": "ui-upgrade-sub-currency",
+            "from": "ui_upgrade",
+            "to": "currency_manager",
+            "label": "구독",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "right": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade_manager",
+            "label": "ClickPower",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            476,
+            174
+          ]
+        },
+        {
+          "left": {
+            "id": "purchase-cm",
+            "from": "purchase",
+            "to": "currency_manager",
+            "label": "Get·TrySpend",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "right": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade_manager",
+            "label": "ClickPower",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            939,
+            174
+          ]
+        },
+        {
+          "left": {
+            "id": "um-spec",
+            "from": "upgrade_manager",
+            "to": "spec_table",
+            "label": "기획 값",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "right": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            1158,
+            294
+          ],
+          "sharedNode": "upgrade_manager"
+        },
+        {
+          "left": {
+            "id": "um-repo",
+            "from": "upgrade_manager",
+            "to": "iupgrade_repo",
+            "label": "LoadLevel·Save",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "right": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            1158,
+            286
+          ],
+          "sharedNode": "upgrade_manager"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "ui-currency-sub",
+            "from": "ui_currency",
+            "to": "currency_manager",
+            "label": "구독",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 3,
+          "stretch": 1.254
+        },
+        {
+          "relationship": {
+            "id": "ui-upgrade-usecase",
+            "from": "ui_upgrade",
+            "to": "purchase",
+            "label": "CanExecute·Execute",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 3,
+          "stretch": 1.097
+        },
+        {
+          "relationship": {
+            "id": "ui-upgrade-sub-currency",
+            "from": "ui_upgrade",
+            "to": "currency_manager",
+            "label": "구독",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "um-repo",
+            "from": "upgrade_manager",
+            "to": "iupgrade_repo",
+            "label": "LoadLevel·Save",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "bends": 3,
+          "stretch": 1.064
+        },
+        {
+          "relationship": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "bends": 3,
+          "stretch": 1.044
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "currency_manager has 4 relationships facing its left side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of currency_manager.",
+      "ui_upgrade has 4 relationships facing its right side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of ui_upgrade.",
+      "upgrade_manager has 5 relationships facing its left side, which fits 3 ports: make that side at least 88px, or move some of those neighbours so they face another side of upgrade_manager.",
+      "ui_upgrade → upgrade_manager crosses purchase → currency_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ui_upgrade → upgrade_manager and clicker → upgrade_manager cross next to upgrade_manager: move node ui_upgrade or clicker so the two reach upgrade_manager from different sides (for example one level with it, one directly above or below it).",
+      "ui_upgrade → currency_manager crosses clicker → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "purchase → currency_manager crosses clicker → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "upgrade_manager → spec_table and autoclicker → upgrade_manager cross next to upgrade_manager: move node spec_table or autoclicker so the two reach upgrade_manager from different sides (for example one level with it, one directly above or below it)."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

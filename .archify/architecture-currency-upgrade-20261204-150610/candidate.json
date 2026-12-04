@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "재화와 업그레이드 구조",
+    "locale": "ko",
+    "output": ".archify/architecture-currency-upgrade-20261204-150610/currency-upgrade.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/mongilteacher/CapybaraClicker_GA1.git",
+      "provider": "github",
+      "revision": "c0838bc9938192b0973c504eb3a3883e6d17907e"
+    },
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "UI"
+        },
+        "messagebus": {
+          "label": "UseCase"
+        },
+        "backend": {
+          "label": "Manager"
+        },
+        "cloud": {
+          "label": "Domain"
+        },
+        "database": {
+          "label": "Repository"
+        },
+        "external": {
+          "label": "인게임"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "ui_currency",
+      "type": "frontend",
+      "label": "UI_Currency",
+      "sublabel": "골드·젬 텍스트",
+      "sources": [
+        {
+          "path": "Assets/01_Script/UI/Currency/UI_Currency.cs",
+          "line": 5,
+          "end_line": 33
+        }
+      ],
+      "pos": [
+        280,
+        40
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "ui_upgrade",
+      "type": "frontend",
+      "label": "UI_UpgradeItem",
+      "sublabel": "업그레이드 한 줄",
+      "sources": [
+        {
+          "path": "Assets/01_Script/UI/Upgrade/UI_UpgradeItem.cs",
+          "line": 5,
+          "end_line": 30
+        }
+      ],
+      "pos": [
+        1082,
+        40
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "purchase",
+      "type": "messagebus",
+      "label": "PurchaseUpgradeUseCase",
+      "sublabel": "구매: 비용 빼기 + 레벨 업",
+      "size": [
+        196,
+        64
+      ],
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/UseCase/PurchaseUpgradeUseCase.cs",
+          "line": 5,
+          "end_line": 31
+        }
+      ],
+      "pos": [
+        842,
+        168
+      ]
+    },
+    {
+      "id": "currency_manager",
+      "type": "backend",
+      "label": "CurrencyManager",
+      "sublabel": "잔액 관리",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs",
+          "line": 3,
+          "end_line": 80
+        }
+      ],
+      "pos": [
+        280,
+        296
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "upgrade_manager",
+      "type": "backend",
+      "label": "UpgradeManager",
+      "sublabel": "레벨·파워 관리",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/Manager/UpgradeManager.cs",
+          "line": 6,
+          "end_line": 102
+        }
+      ],
+      "pos": [
+        842,
+        296
+      ],
+      "size": [
+        196,
+        64
+      ]
+    },
+    {
+      "id": "currency",
+      "type": "cloud",
+      "label": "Currency",
+      "sublabel": "종류+금액 값 객체",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/Domain/Currency.cs",
+          "line": 10,
+          "end_line": 41
+        }
+      ],
+      "pos": [
+        40,
+        424
+      ],
+      "size": [
+        196,
+        64
+      ]
+    },
+    {
+      "id": "spec_table",
+      "type": "cloud",
+      "label": "UpgradeSpecTableSO",
+      "sublabel": "기획 값 테이블",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/Domain/UpgradeSpecTableSO.cs",
+          "line": 5,
+          "end_line": 12
+        }
+      ],
+      "pos": [
+        648,
+        424
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "upgrade",
+      "type": "cloud",
+      "label": "Upgrade",
+      "sublabel": "기획 값 + 레벨",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/Domain/Upgrade.cs",
+          "line": 4,
+          "end_line": 76
+        }
+      ],
+      "pos": [
+        842,
+        424
+      ],
+      "size": [
+        196,
+        64
+      ]
+    },
+    {
+      "id": "ireadonly",
+      "type": "cloud",
+      "label": "IReadOnlyUpgrade",
+      "sublabel": "읽기 전용 약속",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/Domain/IReadOnlyUpgrade.cs",
+          "line": 2,
+          "end_line": 10
+        }
+      ],
+      "pos": [
+        1082,
+        424
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "pp_currency",
+      "type": "database",
+      "label": "PlayerPrefsCurrencyRepository",
+      "sublabel": "PlayerPrefs 저장",
+      "size": [
+        196,
+        64
+      ],
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs",
+          "line": 5,
+          "end_line": 45
+        }
+      ],
+      "pos": [
+        40,
+        552
+      ]
+    },
+    {
+      "id": "icurrency_repo",
+      "type": "database",
+      "label": "ICurrencyRepository",
+      "sublabel": "저장소 약속",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/Repository/ICurrencyRepository.cs",
+          "line": 1,
+          "end_line": 5
+        }
+      ],
+      "pos": [
+        280,
+        552
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "iupgrade_repo",
+      "type": "database",
+      "label": "IUpgradeRepository",
+      "sublabel": "저장소 약속",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/Repository/IUpgradeRepository.cs",
+          "line": 1,
+          "end_line": 5
+        }
+      ],
+      "pos": [
+        648,
+        552
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "pp_upgrade",
+      "type": "database",
+      "label": "PlayerPrefsUpgradeRepository",
+      "sublabel": "PlayerPrefs 저장",
+      "size": [
+        196,
+        64
+      ],
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/Repository/PlayerPrefsUpgradeRepository.cs",
+          "line": 4,
+          "end_line": 28
+        }
+      ],
+      "pos": [
+        842,
+        552
+      ]
+    },
+    {
+      "id": "clicker",
+      "type": "external",
+      "label": "Clicker",
+      "sublabel": "손 뗀 자리를 때림",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Click/Clicker.cs",
+          "line": 5,
+          "end_line": 38
+        }
+      ],
+      "pos": [
+        464,
+        296
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "capybara",
+      "type": "external",
+      "label": "Capybara",
+      "sublabel": "Hit → 골드 올림",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Capybara/Capybara.cs",
+          "line": 6,
+          "end_line": 30
+        }
+      ],
+      "pos": [
+        464,
+        424
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "autoclicker",
+      "type": "external",
+      "label": "AutoClicker",
+      "sublabel": "간격마다 자동으로 때림",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Click/AutoClicker.cs",
+          "line": 4,
+          "end_line": 42
+        }
+      ],
+      "pos": [
+        464,
+        552
+      ],
+      "size": [
+        140,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-currency-get",
+      "from": "ui_currency",
+      "to": "currency_manager",
+      "label": "Get"
+    },
+    {
+      "id": "ui-currency-sub",
+      "from": "ui_currency",
+      "to": "currency_manager",
+      "label": "구독",
+      "variant": "dashed"
+    },
+    {
+      "id": "cm-currency",
+      "from": "currency_manager",
+      "to": "currency",
+      "label": "잔액"
+    },
+    {
+      "id": "cm-repo",
+      "from": "currency_manager",
+      "to": "icurrency_repo",
+      "label": "Load·Save"
+    },
+    {
+      "id": "pp-currency-impl",
+      "from": "pp_currency",
+      "to": "icurrency_repo",
+      "label": "구현",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-upgrade-usecase",
+      "from": "ui_upgrade",
+      "to": "purchase",
+      "label": "CanExecute·Execute"
+    },
+    {
+      "id": "ui-upgrade-get",
+      "from": "ui_upgrade",
+      "to": "upgrade_manager",
+      "label": "Get"
+    },
+    {
+      "id": "ui-upgrade-sub",
+      "from": "ui_upgrade",
+      "to": "upgrade_manager",
+      "label": "구독",
+      "variant": "dashed"
+    },
+    {
+      "id": "ui-upgrade-sub-currency",
+      "from": "ui_upgrade",
+      "to": "currency_manager",
+      "label": "구독",
+      "variant": "dashed"
+    },
+    {
+      "id": "purchase-um",
+      "from": "purchase",
+      "to": "upgrade_manager",
+      "label": "Get·TryLevelUp"
+    },
+    {
+      "id": "purchase-cm",
+      "from": "purchase",
+      "to": "currency_manager",
+      "label": "Get·TrySpend"
+    },
+    {
+      "id": "um-upgrade",
+      "from": "upgrade_manager",
+      "to": "upgrade",
+      "label": "생성·TryLevelUp"
+    },
+    {
+      "id": "upgrade-impl",
+      "from": "upgrade",
+      "to": "ireadonly",
+      "label": "구현",
+      "variant": "emphasis"
+    },
+    {
+      "id": "um-spec",
+      "from": "upgrade_manager",
+      "to": "spec_table",
+      "label": "기획 값"
+    },
+    {
+      "id": "um-repo",
+      "from": "upgrade_manager",
+      "to": "iupgrade_repo",
+      "label": "LoadLevel·Save"
+    },
+    {
+      "id": "pp-upgrade-impl",
+      "from": "pp_upgrade",
+      "to": "iupgrade_repo",
+      "label": "구현",
+      "variant": "emphasis"
+    },
+    {
+      "id": "clicker-hit",
+      "from": "clicker",
+      "to": "capybara",
+      "label": "Hit"
+    },
+    {
+      "id": "auto-hit",
+      "from": "autoclicker",
+      "to": "capybara",
+      "label": "Hit"
+    },
+    {
+      "id": "capybara-add",
+      "from": "capybara",
+      "to": "currency_manager",
+      "label": "Add"
+    },
+    {
+      "id": "clicker-power",
+      "from": "clicker",
+      "to": "upgrade_manager",
+      "label": "ClickPower"
+    },
+    {
+      "id": "auto-power",
+      "from": "autoclicker",
+      "to": "upgrade_manager",
+      "label": "AutoPower"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "선의 종류",
+      "items": [
+        "실선: 메서드 호출",
+        "점선: 이벤트 구독 (OnCurrencyChanged, OnUpgradeChanged)",
+        "굵은 선: 인터페이스 구현"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "읽는 법",
+      "items": [
+        "위에서 아래로 UI, UseCase, Manager, Domain, Repository",
+        "왼쪽은 재화, 오른쪽은 업그레이드, 가운데는 인게임",
+        "재화에는 UseCase가 없다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "업그레이드 구매",
+      "items": [
+        "UseCase가 CurrencyManager에서 비용을 빼고 UpgradeManager의 레벨을 올린다",
+        "UI는 Get으로 IReadOnlyUpgrade만 받는다"
+      ]
+    }
+  ]
+}

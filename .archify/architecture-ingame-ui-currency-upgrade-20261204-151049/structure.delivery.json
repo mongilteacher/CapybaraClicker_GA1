@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0503b177-26d8-4d36-9875-5d7a958fd06d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-ui-currency-upgrade-20261204-151049\\candidate.json",
+  "output": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-ingame-ui-currency-upgrade-20261204-151049\\structure.html",
+  "specification": {
+    "sha256": "ccc6fb4abd3f383c6a3febcfb818d93ddc53aa724cb5196536004a283056dab5",
+    "bytes": 12132
+  },
+  "artifact": {
+    "sha256": "1a0af50cfeef271de5eab5a5b0e6f80e434ce50d7d0c91a3f301c62607d273c2",
+    "bytes": 989381
+  }
+}

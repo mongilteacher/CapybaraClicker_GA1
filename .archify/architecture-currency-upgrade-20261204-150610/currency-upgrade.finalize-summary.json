@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\candidate.json",
+    "sha256": "f24bca8a7dd0614a21fb9c2b427a822f4bfbbace04f04502741c81d5dddf711a",
+    "bytes": 11118
+  },
+  "artifact": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.html",
+    "sha256": "ae5ada14be1467dd10e97f93c9c455a79a4b5602a454089205a53258706022ee",
+    "bytes": 985025
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.finalize.json",
+    "summaryReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\architecture-currency-upgrade-20261204-150610\\currency-upgrade.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "c0838bc9938192b0973c504eb3a3883e6d17907e",
+    "count": 16
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T06:06:32.251Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3210,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 3,
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "ui-upgrade-sub-currency",
+            "from": "ui_upgrade",
+            "to": "currency_manager",
+            "label": "구독",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "right": {
+            "id": "purchase-um",
+            "from": "purchase",
+            "to": "upgrade_manager",
+            "label": "Get·TryLevelUp",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            947,
+            235
+          ]
+        },
+        {
+          "left": {
+            "id": "um-spec",
+            "from": "upgrade_manager",
+            "to": "spec_table",
+            "label": "기획 값",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "right": {
+            "id": "um-repo",
+            "from": "upgrade_manager",
+            "to": "iupgrade_repo",
+            "label": "LoadLevel·Save",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            723,
+            384
+          ],
+          "sharedNode": "upgrade_manager"
+        },
+        {
+          "left": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade_manager",
+            "label": "ClickPower",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "right": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            620,
+            321
+          ],
+          "sharedNode": "upgrade_manager"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "um-repo",
+            "from": "upgrade_manager",
+            "to": "iupgrade_repo",
+            "label": "LoadLevel·Save",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "bends": 3,
+          "stretch": 1.093
+        },
+        {
+          "relationship": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade_manager",
+            "label": "AutoPower",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "bends": 3,
+          "stretch": 1.061
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "ui_upgrade → currency_manager crosses purchase → upgrade_manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "upgrade_manager → spec_table and upgrade_manager → iupgrade_repo cross next to upgrade_manager: move node spec_table or iupgrade_repo so the two reach upgrade_manager from different sides (for example one level with it, one directly above or below it).",
+      "clicker → upgrade_manager and autoclicker → upgrade_manager cross next to upgrade_manager: move node clicker or autoclicker so the two reach upgrade_manager from different sides (for example one level with it, one directly above or below it).",
+      "upgrade_manager → iupgrade_repo needs 3 bends: move node upgrade_manager or iupgrade_repo so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "autoclicker → upgrade_manager needs 3 bends: move node autoclicker or upgrade_manager so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}
