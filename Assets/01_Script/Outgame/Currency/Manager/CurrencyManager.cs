@@ -2,16 +2,17 @@
 
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 {
-    private double _gold;
-    private double _gem;
+    // 매니저의 역할은 재화 데이터들을 관리(BREAD)
 
-    public double Gold => _gold;
-    public double Gem => _gem;
+    private readonly double[] _balances = new double[(int)CurrencyType.Count];
+
+    public double Get(CurrencyType type) => _balances[(int)type];
+
 
     // 골드나 젬이 바뀌면 알린다 (매니저는 누가 듣는지 모른다)
     public event Action OnCurrencyChanged;
 
-    public void AddGold(double amount)
+    public void Add(CurrencyType type, double amount)
     {
         // 음수는 받지 않는다
         if (amount <= 0)
@@ -19,54 +20,23 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
             return;
         }
 
-        // 골드를 늘린다
-        _gold += amount;
+        // 재화를 늘린다
+        _balances[(int)type] += amount;
 
         // 바뀌었음을 알린다
         OnCurrencyChanged?.Invoke();
     }
 
-    public bool TrySpendGold(double amount)
+    public bool TrySpend(CurrencyType type, double amount)
     {
         // 음수이거나 골드가 모자라면 쓰지 않는다
-        if (amount < 0 || _gold < amount)
+        if (amount < 0 || Get(type) < amount)
         {
             return false;
         }
 
-        // 골드를 줄인다
-        _gold -= amount;
-
-        // 바뀌었음을 알린다
-        OnCurrencyChanged?.Invoke();
-        return true;
-    }
-
-    public void AddGem(double amount)
-    {
-        // 음수는 받지 않는다
-        if (amount <= 0)
-        {
-            return;
-        }
-
-        // 젬을 늘린다
-        _gem += amount;
-
-        // 바뀌었음을 알린다
-        OnCurrencyChanged?.Invoke();
-    }
-
-    public bool TrySpendGem(double amount)
-    {
-        // 음수이거나 젬이 모자라면 쓰지 않는다
-        if (amount < 0 || _gem < amount)
-        {
-            return false;
-        }
-
-        // 젬을 줄인다
-        _gem -= amount;
+        // 재화를 줄인다
+        _balances[(int)type] -= amount;
 
         // 바뀌었음을 알린다
         OnCurrencyChanged?.Invoke();
