@@ -95,3 +95,8 @@ dotnet husky install
 - 코드를 고친 뒤에는 Unity Console에 컴파일 오류가 없는지 확인한다.
 - 기능 개발은 별도 브랜치를 만들지 않고 모두 `main`에서 진행한다.
 - 커밋·푸시할 때 변경사항이 많으면 한 번에 묶지 않고, 의미 있는 작업 단위(기능, 수정, 리팩터링 등)로 나눠 커밋한다. 요청과 무관한 변경은 커밋에 넣지 않는다.
+
+## 규칙 파일
+
+- `Assets/01_Script/Ingame` 아래의 C# 파일을 다룰 때는 `.claude/rules/ingame.md`를 읽고 따른다.
+- `Assets/01_Script/Outgame`과 `Assets/01_Script/UI` 아래의 C# 파일을 다룰 때는 `.claude/rules/outgame.md`를 읽고 따른다.
