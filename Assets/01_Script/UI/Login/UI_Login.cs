@@ -24,14 +24,23 @@ public class UI_Login : MonoBehaviour
     // 가입과 로그인을 한 번에 처리하는 유스케이스
     private readonly LogInOrRegisterUseCase _logInOrRegisterUseCase = new LogInOrRegisterUseCase();
 
+    // 이메일과 비밀번호가 지켜야 할 규칙
+    private readonly ISpecification<string> _emailSpecification = new EmailSpecification();
+    private readonly ISpecification<string> _passwordSpecification = new PasswordSpecification();
+
     // 게임 씬을 불러오는 중인지. 불러오는 동안 로그인 버튼을 또 눌러도 다시 불러오지 않게 한다.
     private bool _isLoading;
 
     private void Start()
     {
-        // 처음에는 안내 글을 비워 두고, 로딩 화면은 꺼 둔다.
+        // 처음에는 안내 글을 비워 두고, 로딩 화면은 꺼 두고, 입력 전이므로 로그인 버튼은 비활성화한다.
         _messageText.text = string.Empty;
         _loadingPanel.SetActive(false);
+        _loginButton.interactable = false;
+
+        // 두 칸의 글자가 바뀔 때마다 OnInputChanged를 부른다.
+        _emailInputField.onValueChanged.AddListener(OnInputChanged);
+        _passwordInputField.onValueChanged.AddListener(OnInputChanged);
 
         // 로그인 버튼을 누르면 OnLoginButtonClicked를 부른다.
         _loginButton.onClick.AddListener(OnLoginButtonClicked);
@@ -39,8 +48,44 @@ public class UI_Login : MonoBehaviour
 
     private void OnDestroy()
     {
-        // 버튼 구독을 해제한다.
+        // 버튼과 입력 칸 구독을 해제한다.
         _loginButton.onClick.RemoveListener(OnLoginButtonClicked);
+        _emailInputField.onValueChanged.RemoveListener(OnInputChanged);
+        _passwordInputField.onValueChanged.RemoveListener(OnInputChanged);
+    }
+
+    private void OnInputChanged(string _)
+    {
+        // 게임 씬을 불러오는 중에는 화면을 바꾸지 않는다.
+        if (_isLoading)
+        {
+            return;
+        }
+
+        // 이메일이 규칙을 어기면 이유를 보여 주고 로그인 버튼을 비활성화한다.
+        if (!_emailSpecification.IsSatisfiedBy(_emailInputField.text))
+        {
+            ShowInvalid(_emailSpecification.ErrorMessage);
+            return;
+        }
+
+        // 비밀번호가 규칙을 어기면 이유를 보여 주고 로그인 버튼을 비활성화한다.
+        if (!_passwordSpecification.IsSatisfiedBy(_passwordInputField.text))
+        {
+            ShowInvalid(_passwordSpecification.ErrorMessage);
+            return;
+        }
+
+        // 둘 다 규칙을 지키면 안내 글을 비우고 로그인 버튼을 활성화한다.
+        _messageText.text = string.Empty;
+        _loginButton.interactable = true;
+    }
+
+    private void ShowInvalid(string reason)
+    {
+        // 이유를 안내 글에 보여 주고 로그인 버튼을 비활성화한다.
+        _messageText.text = reason;
+        _loginButton.interactable = false;
     }
 
     private void OnLoginButtonClicked()
