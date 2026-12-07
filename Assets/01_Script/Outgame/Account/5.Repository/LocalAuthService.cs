@@ -9,7 +9,7 @@ public class LocalAuthService : IAuthService
     private const string PasswordKeyPrefix = "Account_Password_";
     private const string CurrentEmailKey = "Account_CurrentEmail";
 
-    public AuthResult Login(Account account)
+    public AuthResult LogIn(Account account)
     {
         // 가입되지 않은 이메일이면 실패
         string passwordKey = GetPasswordKey(account.Email);
