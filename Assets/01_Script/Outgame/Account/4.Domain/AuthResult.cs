@@ -5,7 +5,7 @@
 
     public AuthResult(bool isSuccess, AuthFailReason? failReason)
     {
-        isSuccess = IsSuccess;
+        IsSuccess = isSuccess;
         FailReason = failReason;
     }
 }
