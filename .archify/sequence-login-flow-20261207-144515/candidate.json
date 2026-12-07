@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "로그인 버튼을 눌렀을 때의 흐름",
+    "locale": "ko",
+    "output": ".archify/sequence-login-flow-20261207-144515/login-flow.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/mongilteacher/CapybaraClicker_GA1.git",
+      "provider": "github",
+      "revision": "c6100b6ef817399a4a51fc6089a953234cc99c36"
+    },
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "호출"
+        },
+        "emphasis": {
+          "label": "주요 호출"
+        },
+        "security": {
+          "label": "명세에 묻기"
+        },
+        "return": {
+          "label": "돌아오는 값"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "UI_Login",
+      "sublabel": "1.Presentation",
+      "sources": [
+        {
+          "path": "Assets/01_Script/UI/Login/UI_Login.cs",
+          "line": 91,
+          "end_line": 116,
+          "label": "로그인 버튼 처리"
+        },
+        {
+          "path": "Assets/01_Script/UI/Login/UI_Login.cs",
+          "line": 57,
+          "end_line": 82,
+          "label": "입력할 때 명세 검사"
+        },
+        {
+          "path": "Assets/01_Script/UI/Login/UI_Login.cs",
+          "line": 118,
+          "end_line": 141,
+          "label": "GameScene 불러오기"
+        }
+      ]
+    },
+    {
+      "id": "usecase",
+      "type": "messagebus",
+      "label": "LogInOrRegister",
+      "sublabel": "2.UseCase",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/2.UseCase/LogInOrRegisterUseCase.cs",
+          "line": 4,
+          "end_line": 20,
+          "label": "가입 뒤 로그인"
+        }
+      ]
+    },
+    {
+      "id": "manager",
+      "type": "backend",
+      "label": "AccountManager",
+      "sublabel": "3.Manager",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/3.Manager/AccountManager.cs",
+          "line": 24,
+          "end_line": 52,
+          "label": "LogIn, Register"
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "type": "cloud",
+      "label": "Account",
+      "sublabel": "4.Domain",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/4.Domain/Account.cs",
+          "line": 17,
+          "end_line": 42,
+          "label": "생성자"
+        }
+      ]
+    },
+    {
+      "id": "spec",
+      "type": "cloud",
+      "label": "명세",
+      "sublabel": "4.Domain · 명세 2종",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/4.Domain/EmailSpecification.cs",
+          "line": 11,
+          "end_line": 21,
+          "label": "이메일 명세"
+        },
+        {
+          "path": "Assets/01_Script/Outgame/Account/4.Domain/PasswordSpecification.cs",
+          "line": 9,
+          "end_line": 20,
+          "label": "비밀번호 명세"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "type": "database",
+      "label": "LocalAuthService",
+      "sublabel": "5.Repository",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/5.Repository/LocalAuthService.cs",
+          "line": 12,
+          "end_line": 51,
+          "label": "LogIn, Register"
+        }
+      ]
+    },
+    {
+      "id": "prefs",
+      "type": "database",
+      "label": "PlayerPrefs",
+      "sublabel": "5.Repository · 저장",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/5.Repository/LocalAuthService.cs",
+          "line": 15,
+          "end_line": 30,
+          "label": "HasKey, GetString, SetString"
+        },
+        {
+          "path": "Assets/01_Script/Outgame/Account/5.Repository/LocalAuthService.cs",
+          "line": 38,
+          "end_line": 48,
+          "label": "가입할 때 해시 저장"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 445,
+      "label": "① 공통: 버튼 클릭 → Account 만들기"
+    },
+    {
+      "from": 475,
+      "to": 745,
+      "label": "② 처음 쓰는 이메일: 가입"
+    },
+    {
+      "from": 775,
+      "to": 1341,
+      "label": "③ 이미 가입한 이메일: 가입 실패 → 로그인"
+    },
+    {
+      "from": 1361,
+      "to": 1486,
+      "label": "④ 공통: 성공 → GameScene 불러오기 시작"
+    }
+  ],
+  "messages": [
+    {
+      "from": "ui",
+      "to": "usecase",
+      "y": 160,
+      "label": "Execute(이메일, 비밀번호)",
+      "variant": "emphasis",
+      "note": "버튼은 입력할 때 두 명세를 이미 통과해야 눌린다"
+    },
+    {
+      "from": "usecase",
+      "to": "account",
+      "y": 222,
+      "label": "new Account(이메일, 비밀번호)",
+      "variant": "default",
+      "note": "이메일은 앞뒤 공백을 지우고 소문자로 맞춘다"
+    },
+    {
+      "from": "account",
+      "to": "spec",
+      "y": 285,
+      "label": "IsSatisfiedBy(이메일)",
+      "variant": "security"
+    },
+    {
+      "from": "spec",
+      "to": "account",
+      "y": 313,
+      "label": "true",
+      "variant": "return"
+    },
+    {
+      "from": "account",
+      "to": "spec",
+      "y": 345,
+      "label": "IsSatisfiedBy(비밀번호)",
+      "variant": "security"
+    },
+    {
+      "from": "spec",
+      "to": "account",
+      "y": 373,
+      "label": "true",
+      "variant": "return",
+      "note": "하나라도 어기면 명세의 안내문으로 예외를 던진다"
+    },
+    {
+      "from": "account",
+      "to": "usecase",
+      "y": 432,
+      "label": "Account",
+      "variant": "return"
+    },
+    {
+      "from": "usecase",
+      "to": "manager",
+      "y": 490,
+      "label": "Register(account)",
+      "variant": "default"
+    },
+    {
+      "from": "manager",
+      "to": "local",
+      "y": 518,
+      "label": "Register(account)",
+      "variant": "default"
+    },
+    {
+      "from": "local",
+      "to": "prefs",
+      "y": 550,
+      "label": "HasKey(Account_Password_이메일)",
+      "variant": "default"
+    },
+    {
+      "from": "prefs",
+      "to": "local",
+      "y": 578,
+      "label": "false · 아직 가입 안 됨",
+      "variant": "return"
+    },
+    {
+      "from": "local",
+      "to": "prefs",
+      "y": 610,
+      "label": "SetString(키, 비밀번호 해시) + Save()",
+      "variant": "emphasis"
+    },
+    {
+      "from": "local",
+      "to": "manager",
+      "y": 642,
+      "label": "AuthResult 성공",
+      "variant": "return"
+    },
+    {
+      "from": "manager",
+      "to": "usecase",
+      "y": 674,
+      "label": "AuthResult 성공",
+      "variant": "return",
+      "note": "이메일을 Email에 저장한다"
+    },
+    {
+      "from": "usecase",
+      "to": "ui",
+      "y": 722,
+      "label": "AuthResult 성공",
+      "variant": "return"
+    },
+    {
+      "from": "usecase",
+      "to": "manager",
+      "y": 790,
+      "label": "Register(account)",
+      "variant": "default"
+    },
+    {
+      "from": "manager",
+      "to": "local",
+      "y": 818,
+      "label": "Register(account)",
+      "variant": "default"
+    },
+    {
+      "from": "local",
+      "to": "prefs",
+      "y": 850,
+      "label": "HasKey(Account_Password_이메일)",
+      "variant": "default"
+    },
+    {
+      "from": "prefs",
+      "to": "local",
+      "y": 878,
+      "label": "true · 이미 가입됨",
+      "variant": "return"
+    },
+    {
+      "from": "local",
+      "to": "manager",
+      "y": 910,
+      "label": "AuthResult 실패 (EmailAlreadyExists)",
+      "variant": "return"
+    },
+    {
+      "from": "manager",
+      "to": "usecase",
+      "y": 938,
+      "label": "AuthResult 실패 (EmailAlreadyExists)",
+      "variant": "return"
+    },
+    {
+      "from": "usecase",
+      "to": "manager",
+      "y": 970,
+      "label": "LogIn(account)",
+      "variant": "emphasis",
+      "note": "실패 이유가 EmailAlreadyExists일 때만 같은 Account로 로그인한다"
+    },
+    {
+      "from": "manager",
+      "to": "local",
+      "y": 1030,
+      "label": "LogIn(account)",
+      "variant": "default"
+    },
+    {
+      "from": "local",
+      "to": "prefs",
+      "y": 1058,
+      "label": "HasKey(Account_Password_이메일)",
+      "variant": "default"
+    },
+    {
+      "from": "prefs",
+      "to": "local",
+      "y": 1086,
+      "label": "true",
+      "variant": "return"
+    },
+    {
+      "from": "local",
+      "to": "prefs",
+      "y": 1118,
+      "label": "GetString(키)",
+      "variant": "default"
+    },
+    {
+      "from": "prefs",
+      "to": "local",
+      "y": 1146,
+      "label": "저장된 비밀번호 해시",
+      "variant": "return",
+      "note": "입력한 비밀번호의 해시와 같으면 통과한다 (다르면 WrongPassword 실패)"
+    },
+    {
+      "from": "local",
+      "to": "prefs",
+      "y": 1212,
+      "label": "SetString(CurrentEmailKey, 이메일) + Save()",
+      "variant": "default"
+    },
+    {
+      "from": "local",
+      "to": "manager",
+      "y": 1244,
+      "label": "AuthResult 성공",
+      "variant": "return"
+    },
+    {
+      "from": "manager",
+      "to": "usecase",
+      "y": 1272,
+      "label": "AuthResult 성공",
+      "variant": "return",
+      "note": "이메일을 Email에 저장한다"
+    },
+    {
+      "from": "usecase",
+      "to": "ui",
+      "y": 1320,
+      "label": "AuthResult 성공",
+      "variant": "return"
+    },
+    {
+      "from": "ui",
+      "to": "manager",
+      "y": 1386,
+      "label": "Instance.Email 읽기",
+      "variant": "default"
+    },
+    {
+      "from": "manager",
+      "to": "ui",
+      "y": 1414,
+      "label": "이메일",
+      "variant": "return",
+      "note": "안내 글과 Console에 「로그인 성공! 이메일」을 남기고, LoginPanel을 끄고 LoadingPanel을 켠 뒤 LoadSceneAsync(GameScene)로 불러오기를 시작한다"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "account",
+      "from": 217,
+      "to": 437,
+      "type": "cloud"
+    },
+    {
+      "participant": "spec",
+      "from": 280,
+      "to": 318,
+      "type": "cloud"
+    },
+    {
+      "participant": "spec",
+      "from": 340,
+      "to": 378,
+      "type": "cloud"
+    },
+    {
+      "participant": "manager",
+      "from": 485,
+      "to": 679,
+      "type": "backend"
+    },
+    {
+      "participant": "local",
+      "from": 513,
+      "to": 647,
+      "type": "database"
+    },
+    {
+      "participant": "manager",
+      "from": 785,
+      "to": 1277,
+      "type": "backend"
+    },
+    {
+      "participant": "local",
+      "from": 813,
+      "to": 1249,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "명세는 두 곳에서 묻는다",
+      "items": [
+        "UI_Login: 글자를 입력할 때마다 두 명세를 검사해 로그인 버튼을 켜고 끈다 (이 그림의 앞 단계)",
+        "Account: 만들 때 같은 명세에 한 번 더 묻고, 어기면 예외를 던진다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "처음 쓰는 이메일과 이미 가입한 이메일",
+      "items": [
+        "유스케이스는 언제나 Register를 먼저 부른다",
+        "HasKey가 false이면 해시를 저장하고 가입과 로그인이 함께 끝난다",
+        "HasKey가 true이면 EmailAlreadyExists로 실패하고, 같은 Account로 LogIn을 이어서 부른다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "이 그림에서 생략한 것",
+      "items": [
+        "LogInOrRegister는 LogInOrRegisterUseCase 클래스이고, 이름이 길어 줄여 적었다",
+        "LogIn에서 비밀번호가 다르면 WrongPassword로 실패하고 UI_Login이 안내 글에 이유를 보인다",
+        "5.Repository는 LocalAuthService(구현)와 PlayerPrefs(저장 대상) 두 칸으로 나눠 그렸다"
+      ]
+    }
+  ]
+}

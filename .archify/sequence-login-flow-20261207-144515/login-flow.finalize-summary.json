@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\sequence-login-flow-20261207-144515\\candidate.json",
+    "sha256": "d9734fd6d08a9c672558bf73880fe7fc5cf02840547925aa4423b8770434413a",
+    "bytes": 12352
+  },
+  "artifact": {
+    "path": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\sequence-login-flow-20261207-144515\\login-flow.html",
+    "sha256": "95788511ded9c0f16692c0ea02a36fa101b8177f1e0a4566600d06759953136f",
+    "bytes": 972077
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\sequence-login-flow-20261207-144515\\login-flow.finalize.json",
+    "summaryReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\sequence-login-flow-20261207-144515\\login-flow.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\mongi\\CapybaraClicker_GA1\\.archify\\sequence-login-flow-20261207-144515\\login-flow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "c6100b6ef817399a4a51fc6089a953234cc99c36",
+    "count": 11
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:45:42.567Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:45:42.567Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2358,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
