@@ -14,6 +14,9 @@ public class AccountManager : SingletonBehaviour<AccountManager>
         // 싱글톤 등록을 먼저 마친다.
         base.Awake();
 
+        // 씬을 넘어가도 로그인한 이메일이 남도록 파괴하지 않는다.
+        DontDestroyOnLoad(gameObject);
+
         // 인증 서비스를 만든다.
         _authService = new LocalAuthService();
     }
