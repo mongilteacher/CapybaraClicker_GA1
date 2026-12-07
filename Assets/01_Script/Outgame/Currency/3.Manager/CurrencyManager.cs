@@ -1,4 +1,6 @@
 ﻿using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 {
@@ -8,6 +10,8 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
     // E: Edit
     // A: Add
     // D: Delete
+
+    private const string LoginSceneName = "LoginScene";
 
     private readonly Currency[] _balances = new Currency[(int)CurrencyType.Count];
 
@@ -30,8 +34,17 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
             return;
         }
 
-        // PlayerPrefs 저장소를 사용한다
-        _repository = new PlayerPrefsCurrencyRepository();
+        // 로그인한 이메일이 없으면(로그인 없이 GameScene을 바로 연 경우) 경고를 남기고 LoginScene을 연다
+        string email = AccountManager.Instance != null ? AccountManager.Instance.Email : null;
+        if (string.IsNullOrEmpty(email))
+        {
+            Debug.LogWarning("로그인한 이메일이 없어 LoginScene을 엽니다.");
+            SceneManager.LoadScene(LoginSceneName);
+            return;
+        }
+
+        // 로그인한 이메일로 PlayerPrefs 저장소를 만든다
+        _repository = new PlayerPrefsCurrencyRepository(email);
 
         // 저장된 잔액을 재화마다 불러온다
         for (int i = 0; i < (int)CurrencyType.Count; i++)
