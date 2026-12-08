@@ -131,6 +131,20 @@ public class AttendanceTests
         Assert.Throws<ArgumentException>(() => new Attendance(specs));
     }
 
+    [Test]
+    public void 보상표가_6줄이면_예외_메시지에_실제_줄_수_6줄이_들어_있다()
+    {
+        // 준비: 확정 보상표에서 마지막 줄을 뺀다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+        specs.RemoveAt(specs.Count - 1);
+
+        // 실행: 출석을 만들어 난 예외를 받는다.
+        ArgumentException exception = Assert.Throws<ArgumentException>(() => new Attendance(specs));
+
+        // 확인: 메시지에 실제 줄 수 6줄이 들어 있어야 한다.
+        Assert.That(exception.Message, Does.Contain("6줄"));
+    }
+
     // ---------- 예외 ----------
 
     [Test]
@@ -211,6 +225,39 @@ public class AttendanceTests
         // 준비: 한 줄의 재화를 Count로 바꾼다.
         List<AttendanceRewardSpec> specs = CreateSpecs();
         specs[ChangedIndex] = CreateSpec(CurrencyType.Count, 50);
+
+        // 실행·확인: 출석을 만들면 잘못된 인자 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(specs));
+    }
+
+    [Test]
+    public void 어떤_줄의_금액이_음의_무한대이면_ArgumentException이_난다()
+    {
+        // 준비: 한 줄의 금액을 음의 무한대로 바꾼다 (JSON으로 쓸 수 없어 리플렉션으로 넣는다).
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+        SetAmount(specs[ChangedIndex], double.NegativeInfinity);
+
+        // 실행·확인: 출석을 만들면 잘못된 인자 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(specs));
+    }
+
+    [Test]
+    public void 어떤_줄의_재화가_정의되지_않은_값_99이면_ArgumentException이_난다()
+    {
+        // 준비: 한 줄의 재화를 정의되지 않은 값 99로 바꾼다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+        specs[ChangedIndex] = CreateSpec((CurrencyType)99, 50);
+
+        // 실행·확인: 출석을 만들면 잘못된 인자 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(specs));
+    }
+
+    [Test]
+    public void 어떤_줄의_재화가_정의되지_않은_값_음수_1이면_ArgumentException이_난다()
+    {
+        // 준비: 한 줄의 재화를 정의되지 않은 값 -1로 바꾼다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+        specs[ChangedIndex] = CreateSpec((CurrencyType)(-1), 50);
 
         // 실행·확인: 출석을 만들면 잘못된 인자 예외가 나야 한다.
         Assert.Throws<ArgumentException>(() => new Attendance(specs));

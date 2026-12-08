@@ -187,6 +187,7 @@ public class UI_AttendanceSlot : MonoBehaviour
 - [x] [경계] `Attendance` 생성자 — 보상표가 6줄이면 `ArgumentException`이 난다
 - [x] [경계] `Attendance` 생성자 — 보상표가 8줄이면 `ArgumentException`이 난다
 - [x] [경계] `Attendance` 생성자 — 어떤 줄의 금액이 0이면 `ArgumentException`이 난다
+- [x] [경계] `Attendance` 생성자 — 보상표가 6줄이면 예외 메시지에 실제 줄 수 `6줄`이 들어 있다
 
 ### 예외
 - [x] [예외] `Attendance` 생성자 — 보상표가 null이면 `ArgumentNullException`이 난다
@@ -197,6 +198,9 @@ public class UI_AttendanceSlot : MonoBehaviour
 - [x] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 양의 무한대이면 `ArgumentException`이 난다
 - [x] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 `CurrencyType.Ruby`이면 `ArgumentException`이 난다
 - [x] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 `CurrencyType.Count`이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 음의 무한대이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 정의되지 않은 값 `(CurrencyType)99`이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 정의되지 않은 값 `(CurrencyType)(-1)`이면 `ArgumentException`이 난다
 
 ## 완료 조건 대조
 
@@ -207,6 +211,7 @@ public class UI_AttendanceSlot : MonoBehaviour
 | Given 금액이 0 이하인 줄이 있는 보상표, When `Attendance`를 만들면, Then 예외가 난다. | [경계] 생성자 — 금액 0 / [예외] 생성자 — 금액 음수 |
 | Given 골드·젬이 아닌 재화(`Ruby`)가 있는 보상표, When `Attendance`를 만들면, Then 예외가 난다. | [예외] 생성자 — `Ruby` |
 | (시그니처에서 추가) | [경계] `GetReward` — 0일차 / [경계] `GetReward` — 8일차 / [예외] 생성자 — null / [예외] 생성자 — 0줄 / [예외] 생성자 — 줄이 null / [예외] 생성자 — NaN / [예외] 생성자 — 무한대 / [예외] 생성자 — `Count` |
+| (ac-verifier 제안으로 추가) | [경계] 생성자 — 6줄 메시지에 `6줄` / [예외] 생성자 — 음의 무한대 / [예외] 생성자 — `(CurrencyType)99` / [예외] 생성자 — `(CurrencyType)(-1)` |
 
 ## Play로 확인
 
