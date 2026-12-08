@@ -21,9 +21,9 @@ public class UI_AttendancePopup : MonoBehaviour
     private void Awake()
     {
         // 칸이 한 바퀴의 칸 수만큼 연결돼 있어야 한다
-        if (_slots == null || _slots.Length != Attendance.DayCount)
+        int count = _slots == null ? 0 : _slots.Length;
+        if (count != Attendance.DayCount)
         {
-            int count = _slots == null ? 0 : _slots.Length;
             throw new InvalidOperationException($"출석 칸은 {Attendance.DayCount}개가 연결돼야 합니다: {count}개");
         }
 

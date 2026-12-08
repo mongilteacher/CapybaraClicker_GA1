@@ -29,23 +29,26 @@ public class Attendance : IReadOnlyAttendance
         _rewards = new Currency[rewardSpecs.Count];
         for (int i = 0; i < rewardSpecs.Count; i++)
         {
+            // 칸 자리(0부터)를 일차(1부터)로 바꾼다
+            int day = i + 1;
+
             // 빈 줄은 쓸 수 없다
             AttendanceRewardSpec spec = rewardSpecs[i];
             if (spec == null)
             {
-                throw new ArgumentException($"[{i + 1}일차] 보상 줄이 비어 있습니다.", nameof(rewardSpecs));
+                throw new ArgumentException($"[{day}일차] 보상 줄이 비어 있습니다.", nameof(rewardSpecs));
             }
 
             // 금액은 0보다 큰 유한한 숫자여야 한다 (NaN과 무한대도 막는다)
             if (!(spec.Amount > 0) || double.IsInfinity(spec.Amount))
             {
-                throw new ArgumentException($"[{i + 1}일차] 보상 금액은 0보다 큰 유한한 숫자여야 합니다: {spec.Amount}", nameof(rewardSpecs));
+                throw new ArgumentException($"[{day}일차] 보상 금액은 0보다 큰 유한한 숫자여야 합니다: {spec.Amount}", nameof(rewardSpecs));
             }
 
             // 출석 보상은 골드나 젬만 줄 수 있다
             if (spec.CurrencyType != CurrencyType.Gold && spec.CurrencyType != CurrencyType.Gem)
             {
-                throw new ArgumentException($"[{i + 1}일차] 출석 보상은 골드나 젬이어야 합니다: {spec.CurrencyType}", nameof(rewardSpecs));
+                throw new ArgumentException($"[{day}일차] 출석 보상은 골드나 젬이어야 합니다: {spec.CurrencyType}", nameof(rewardSpecs));
             }
 
             // 검사를 통과한 줄을 보상으로 바꿔 담는다
