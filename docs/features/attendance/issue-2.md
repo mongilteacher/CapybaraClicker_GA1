@@ -279,7 +279,7 @@ public class UI_AttendancePopup : MonoBehaviour
 
 ## Play로 확인
 
-- [ ] Given 오늘 아직 받지 않은 상태, When 출석 창을 열면, Then 1일차 칸에 `ReadyBg`·`Highlight`·`Sparkle`이 켜지고, `ClaimButton`이 눌리며, `MessageText`는 "오늘 출석 보상을 받으세요."이다.
-- [ ] Given 1일차를 받을 수 있는 상태, When `ClaimButton`을 누르면, Then HUD의 젬이 10 늘고, 창은 열린 채로 1일차 칸에 `DoneCover`·`Check`가 켜진다.
-- [ ] Given 오늘 이미 받은 상태, When 창을 보면, Then `ClaimButton`은 `interactable = false`이고 `MessageText`는 "내일 다시 와 주세요."이다. 창을 닫았다 다시 열어도 같다.
-- [ ] 매니저 코드에 `TMPro`·`UnityEngine.UI`·UI 클래스 참조가 없고, Console에 컴파일 오류가 없다.
+- [x] Given 오늘 아직 받지 않은 상태, When 출석 창을 열면, Then 1일차 칸에 `ReadyBg`·`Highlight`·`Sparkle`이 켜지고, `ClaimButton`이 눌리며, `MessageText`는 "오늘 출석 보상을 받으세요."이다.
+- [x] Given 1일차를 받을 수 있는 상태, When `ClaimButton`을 누르면, Then HUD의 젬이 10 늘고, 창은 열린 채로 1일차 칸에 `DoneCover`·`Check`가 켜진다.
+- [x] Given 오늘 이미 받은 상태, When 창을 보면, Then `ClaimButton`은 `interactable = false`이고 `MessageText`는 "내일 다시 와 주세요."이다. 창을 닫았다 다시 열어도 같다.
+- [x] 매니저 코드에 `TMPro`·`UnityEngine.UI`·UI 클래스 참조가 없고, Console에 컴파일 오류가 없다.

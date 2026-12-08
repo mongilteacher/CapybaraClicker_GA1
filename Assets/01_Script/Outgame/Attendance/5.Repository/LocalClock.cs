@@ -4,5 +4,5 @@ using System;
 public class LocalClock : IClock
 {
     // DateTime.Now.Date
-    public DateTime Today => throw new NotImplementedException();
+    public DateTime Today => DateTime.Now.Date;
 }

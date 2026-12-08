@@ -1497,6 +1497,12 @@ MonoBehaviour:
   _dayText: {fileID: 600894702136194796}
   _amountText: {fileID: 4211521221772222666}
   _coinImage: {fileID: 2658802494499777655}
+  _doneCover: {fileID: 3180888071232834133}
+  _check: {fileID: 2515634476213366687}
+  _checkIcon: {fileID: 5243079511635986155}
+  _readyBg: {fileID: 3354528323810857198}
+  _highlight: {fileID: 8337093536027162986}
+  _sparkle: {fileID: 4835706894885321825}
 --- !u!1 &2480922812994164041
 GameObject:
   m_ObjectHideFlags: 0
@@ -2503,6 +2509,12 @@ MonoBehaviour:
   _dayText: {fileID: 5696685657750261717}
   _amountText: {fileID: 5645574717779706162}
   _coinImage: {fileID: 8393790245787680398}
+  _doneCover: {fileID: 3505399480894342143}
+  _check: {fileID: 3545960024375413545}
+  _checkIcon: {fileID: 586883207864240009}
+  _readyBg: {fileID: 8145860278890285090}
+  _highlight: {fileID: 227786356711267829}
+  _sparkle: {fileID: 5644967229465057577}
 --- !u!1 &3505399480894342143
 GameObject:
   m_ObjectHideFlags: 0
@@ -3148,6 +3160,12 @@ MonoBehaviour:
   _dayText: {fileID: 5152114898840088484}
   _amountText: {fileID: 5055378624899162435}
   _coinImage: {fileID: 8939073075916840703}
+  _doneCover: {fileID: 7462613060015558052}
+  _check: {fileID: 4529991664441290956}
+  _checkIcon: {fileID: 2275469939677479952}
+  _readyBg: {fileID: 961034680065276937}
+  _highlight: {fileID: 8036426712072092748}
+  _sparkle: {fileID: 3573382806004733082}
 --- !u!1 &4228153180196696965
 GameObject:
   m_ObjectHideFlags: 0
@@ -4207,6 +4225,12 @@ MonoBehaviour:
   _dayText: {fileID: 4121295287224589189}
   _amountText: {fileID: 4064046890535654754}
   _coinImage: {fileID: 163187967821032158}
+  _doneCover: {fileID: 6533746633915063146}
+  _check: {fileID: 491571072753483435}
+  _checkIcon: {fileID: 7108209138975505587}
+  _readyBg: {fileID: 7876190362890076811}
+  _highlight: {fileID: 2710947669530066531}
+  _sparkle: {fileID: 8200590151696863296}
 --- !u!1 &5150048018684807441
 GameObject:
   m_ObjectHideFlags: 0
@@ -4303,6 +4327,12 @@ MonoBehaviour:
   _dayText: {fileID: 4104864038209363384}
   _amountText: {fileID: 4152535731175510879}
   _coinImage: {fileID: 253717487247092963}
+  _doneCover: {fileID: 4283540857134667571}
+  _check: {fileID: 6962033446622048323}
+  _checkIcon: {fileID: 316528593705025536}
+  _readyBg: {fileID: 1334904362845152736}
+  _highlight: {fileID: 5577494708770463356}
+  _sparkle: {fileID: 3048510184261023531}
 --- !u!1 &5243079511635986155
 GameObject:
   m_ObjectHideFlags: 0
@@ -5584,6 +5614,12 @@ MonoBehaviour:
   _dayText: {fileID: 2320480623612885876}
   _amountText: {fileID: 2405957881308689811}
   _coinImage: {fileID: 1965269801438480943}
+  _doneCover: {fileID: 382909701115992128}
+  _check: {fileID: 1249242409777110732}
+  _checkIcon: {fileID: 1181217912650833535}
+  _readyBg: {fileID: 3654192223735872200}
+  _highlight: {fileID: 4766812194821520756}
+  _sparkle: {fileID: 8334346017742702998}
 --- !u!1 &6922429960797393624
 GameObject:
   m_ObjectHideFlags: 0
@@ -6636,6 +6672,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_AttendancePopup
   _closeButton: {fileID: 7265999942549944037}
+  _claimButton: {fileID: 1803354095880356334}
+  _messageText: {fileID: 5418394000826805190}
   _slots:
   - {fileID: 5017886199215613013}
   - {fileID: 5711069236261237459}
@@ -7141,3 +7179,9 @@ MonoBehaviour:
   _dayText: {fileID: 407902994095203833}
   _amountText: {fileID: 359870961559218974}
   _coinImage: {fileID: 4529252545050743970}
+  _doneCover: {fileID: 5658337139054362130}
+  _check: {fileID: 3302908021246154972}
+  _checkIcon: {fileID: 5755191890213515924}
+  _readyBg: {fileID: 53355879365892429}
+  _highlight: {fileID: 2345904187171976887}
+  _sparkle: {fileID: 5704106845375050844}

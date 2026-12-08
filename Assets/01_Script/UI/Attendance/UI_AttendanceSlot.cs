@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,6 +31,16 @@ public class UI_AttendanceSlot : MonoBehaviour
     // 칸 상태에 맞는 자식만 켜고 나머지는 끈다
     public void SetState(SlotState state)
     {
-        throw new NotImplementedException();
+        // 받은 칸이면 덮개와 체크를 켠다
+        bool claimed = state == SlotState.Claimed;
+        _doneCover.SetActive(claimed);
+        _check.SetActive(claimed);
+        _checkIcon.SetActive(claimed);
+
+        // 오늘 받을 칸이면 배경과 강조, 반짝임을 켠다
+        bool ready = state == SlotState.Ready;
+        _readyBg.SetActive(ready);
+        _highlight.SetActive(ready);
+        _sparkle.SetActive(ready);
     }
 }
