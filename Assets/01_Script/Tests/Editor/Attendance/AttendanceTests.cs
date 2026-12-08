@@ -263,7 +263,280 @@ public class AttendanceTests
         Assert.Throws<ArgumentException>(() => new Attendance(specs));
     }
 
+    // ---------- 오늘의 출석 보상 받기: 정상 ----------
+
+    [Test]
+    public void 한_번도_받지_않은_출석이면_오늘_받을_수_있다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행·확인: 오늘 받을 수 있어야 한다.
+        Assert.That(attendance.CanClaim(Today), Is.True);
+    }
+
+    [Test]
+    public void 한_번도_받지_않은_출석이면_1일차는_Ready이다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행·확인: 1일차는 오늘 받을 칸이어야 한다.
+        Assert.That(attendance.GetSlotState(1, Today), Is.EqualTo(SlotState.Ready));
+    }
+
+    [Test]
+    public void 한_번도_받지_않은_출석이면_2일차부터_7일차는_모두_Locked이다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행·확인: 2~7일차는 모두 아직 먼 칸이어야 한다.
+        for (int day = 2; day <= Attendance.DayCount; day++)
+        {
+            Assert.That(attendance.GetSlotState(day, Today), Is.EqualTo(SlotState.Locked), $"{day}일차");
+        }
+    }
+
+    [Test]
+    public void 한_번도_받지_않은_출석에서_오늘_TryClaim하면_true를_돌려준다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행: 오늘 받는다.
+        bool success = attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 성공해야 한다.
+        Assert.That(success, Is.True);
+    }
+
+    [Test]
+    public void 한_번도_받지_않은_출석에서_오늘_TryClaim하면_reward는_10_젬이다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency reward);
+
+        // 확인: 1일차 보상 10 젬이어야 한다.
+        Assert.That(reward, Is.EqualTo(new Currency(CurrencyType.Gem, 10)));
+    }
+
+    [Test]
+    public void 한_번도_받지_않은_출석에서_오늘_TryClaim하면_ClaimedCount는_1이_된다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 받은 칸 수가 1이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void 한_번도_받지_않은_출석에서_오늘_TryClaim하면_LastClaimDate는_오늘이_된다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 마지막으로 받은 날짜가 오늘이어야 한다.
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(Today));
+    }
+
+    [Test]
+    public void 오늘_TryClaim한_뒤에는_1일차가_Claimed이다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행·확인: 1일차는 받은 칸이어야 한다.
+        Assert.That(attendance.GetSlotState(1, Today), Is.EqualTo(SlotState.Claimed));
+    }
+
+    // ---------- 오늘의 출석 보상 받기: 경계 ----------
+
+    [Test]
+    public void 한_번도_받지_않은_출석은_ClaimedCount가_0이다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행·확인: 받은 칸 수가 0이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void 한_번도_받지_않은_출석은_LastClaimDate가_null이다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행·확인: 마지막으로 받은 날짜가 없어야 한다.
+        Assert.That(attendance.LastClaimDate, Is.Null);
+    }
+
+    [Test]
+    public void 슬롯_상태에서_0일차를_물으면_ArgumentOutOfRangeException이_난다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행·확인: 0일차를 물으면 범위 밖 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => attendance.GetSlotState(0, Today));
+    }
+
+    [Test]
+    public void 슬롯_상태에서_8일차를_물으면_ArgumentOutOfRangeException이_난다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행·확인: 8일차를 물으면 범위 밖 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => attendance.GetSlotState(8, Today));
+    }
+
+    [Test]
+    public void 낮_12시에_받은_뒤_같은_날_밤_11시_59분으로_다시_TryClaim하면_false이다()
+    {
+        // 준비: 오늘 낮 12시에 받은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+        attendance.TryClaim(TodayNoon, out Currency _);
+
+        // 실행: 같은 날 밤 11시 59분으로 다시 받는다.
+        bool success = attendance.TryClaim(TodayNight, out Currency _);
+
+        // 확인: 시각이 아니라 날짜로 비교하므로 실패해야 한다.
+        Assert.That(success, Is.False);
+    }
+
+    [Test]
+    public void 낮_12시를_today로_TryClaim하면_LastClaimDate는_시각_없이_그날_자정이_된다()
+    {
+        // 준비: 한 번도 받지 않은 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+
+        // 실행: 오늘 낮 12시로 받는다.
+        attendance.TryClaim(TodayNoon, out Currency _);
+
+        // 확인: 시각 없이 그날 자정이어야 한다.
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(Today));
+    }
+
+    [Test]
+    public void 오늘_TryClaim한_뒤에는_2일차부터_7일차가_모두_Locked이다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행·확인: 2~7일차는 모두 아직 먼 칸이어야 한다.
+        for (int day = 2; day <= Attendance.DayCount; day++)
+        {
+            Assert.That(attendance.GetSlotState(day, Today), Is.EqualTo(SlotState.Locked), $"{day}일차");
+        }
+    }
+
+    // ---------- 오늘의 출석 보상 받기: 예외 ----------
+
+    [Test]
+    public void 오늘_이미_받은_출석에서_같은_날_다시_TryClaim하면_false를_돌려준다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행: 같은 날 다시 받는다.
+        bool success = attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 실패해야 한다.
+        Assert.That(success, Is.False);
+    }
+
+    [Test]
+    public void 오늘_이미_받은_출석에서_같은_날_다시_TryClaim하면_reward는_금액_0이다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행: 같은 날 다시 받는다.
+        attendance.TryClaim(Today, out Currency reward);
+
+        // 확인: 보상 금액이 0이어야 한다.
+        Assert.That(reward.IsZero, Is.True);
+    }
+
+    [Test]
+    public void 오늘_이미_받은_출석에서_같은_날_다시_TryClaim해도_ClaimedCount는_1_그대로이다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행: 같은 날 다시 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 받은 칸 수가 1 그대로여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void 오늘_이미_받은_출석에서_같은_날_다시_TryClaim해도_LastClaimDate는_오늘_그대로이다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행: 같은 날 다시 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 마지막으로 받은 날짜가 오늘 그대로여야 한다.
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(Today));
+    }
+
+    [Test]
+    public void 오늘_이미_받은_출석에서_같은_날_물으면_받을_수_없다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행·확인: 받을 수 없어야 한다.
+        Assert.That(attendance.CanClaim(Today), Is.False);
+    }
+
+    [Test]
+    public void 오늘_이미_받은_출석에서_같은_날_1일차부터_7일차를_모두_물어도_Ready인_칸이_없다()
+    {
+        // 준비: 오늘 한 번 받은 출석을 만든다.
+        Attendance attendance = CreateClaimedAttendance();
+
+        // 실행·확인: 1~7일차 어느 칸도 오늘 받을 칸이 아니어야 한다.
+        for (int day = 1; day <= Attendance.DayCount; day++)
+        {
+            Assert.That(attendance.GetSlotState(day, Today), Is.Not.EqualTo(SlotState.Ready), $"{day}일차");
+        }
+    }
+
     // ---------- 도우미 ----------
+
+    // 테스트가 정한 "오늘" 날짜 (자정)
+    private static readonly DateTime Today = new DateTime(2026, 1, 1);
+
+    // 오늘 낮 12시
+    private static readonly DateTime TodayNoon = new DateTime(2026, 1, 1, 12, 0, 0);
+
+    // 오늘 밤 11시 59분
+    private static readonly DateTime TodayNight = new DateTime(2026, 1, 1, 23, 59, 0);
+
+    private static Attendance CreateClaimedAttendance()
+    {
+        // 오늘 TryClaim을 한 번 한 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs());
+        attendance.TryClaim(Today, out Currency _);
+        return attendance;
+    }
 
     private static List<AttendanceRewardSpec> CreateSpecs()
     {

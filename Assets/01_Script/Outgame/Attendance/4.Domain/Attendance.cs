@@ -1,11 +1,17 @@
 using System;
 using System.Collections.Generic;
 
-// 출석 보상표를 검사해 들고 있는 출석 엔티티 (수령 상태는 이슈 2에서 더한다)
+// 출석 보상표와 수령 상태를 들고 출석 규칙을 지키는 엔티티
 public class Attendance : IReadOnlyAttendance
 {
     // 한 바퀴의 칸 수
     public const int DayCount = 7;
+
+    // 이번 바퀴에서 받은 칸 수. TryClaim으로만 바뀐다
+    public int ClaimedCount { get; private set; }
+
+    // 마지막으로 보상을 받은 날짜(시각 없음). 한 번도 받지 않았으면 null
+    public DateTime? LastClaimDate { get; private set; }
 
     // 1일차부터 차례로 담은 보상
     private readonly Currency[] _rewards;
@@ -60,12 +66,73 @@ public class Attendance : IReadOnlyAttendance
     public Currency GetReward(int day)
     {
         // 1~7일차 밖이면 읽을 수 없다
+        ValidateDay(day);
+
+        // 일차는 1부터 세므로 하나 빼서 읽는다
+        return _rewards[day - 1];
+    }
+
+    // today(날짜만 본다)에 보상을 받을 수 있는지
+    public bool CanClaim(DateTime today)
+    {
+        // 한 번도 받지 않았으면 받을 수 있다
+        if (LastClaimDate == null)
+        {
+            return true;
+        }
+
+        // 시각은 버리고 날짜만 견줘서, 마지막으로 받은 날보다 뒤여야 받을 수 있다
+        return today.Date > LastClaimDate.Value;
+    }
+
+    // today 기준 day일차(1~7) 칸의 상태: 받은 칸 / 오늘 받을 칸 / 아직 먼 칸
+    public SlotState GetSlotState(int day, DateTime today)
+    {
+        // 1~7일차 밖이면 상태를 물을 수 없다
+        ValidateDay(day);
+
+        // 이미 받은 일차는 받은 칸이다
+        if (day <= ClaimedCount)
+        {
+            return SlotState.Claimed;
+        }
+
+        // 받을 수 있는 날이면 다음 칸이 오늘 받을 칸이다
+        if (day == ClaimedCount + 1 && CanClaim(today))
+        {
+            return SlotState.Ready;
+        }
+
+        // 나머지는 아직 먼 칸이다
+        return SlotState.Locked;
+    }
+
+    // 받을 수 있으면 다음 칸을 받아 ClaimedCount와 LastClaimDate를 바꾸고 그 칸의 보상을 reward로 돌려준다
+    public bool TryClaim(DateTime today, out Currency reward)
+    {
+        // 오늘 받을 수 없으면 실패하고 보상은 비워 둔다
+        if (!CanClaim(today))
+        {
+            reward = default;
+            return false;
+        }
+
+        // 다음 칸의 보상을 돌려줄 값으로 정한다
+        reward = _rewards[ClaimedCount];
+
+        // 받은 칸 수를 올리고 받은 날짜를 날짜만 담아 기록한다
+        ClaimedCount++;
+        LastClaimDate = today.Date;
+        return true;
+    }
+
+    // 일차가 1~7 안인지 확인하고, 밖이면 예외로 알린다
+    private static void ValidateDay(int day)
+    {
+        // 1~7일차 밖이면 예외를 던진다
         if (day < 1 || day > DayCount)
         {
             throw new ArgumentOutOfRangeException(nameof(day), day, $"일차는 1 이상 {DayCount} 이하여야 합니다.");
         }
-
-        // 일차는 1부터 세므로 하나 빼서 읽는다
-        return _rewards[day - 1];
     }
 }

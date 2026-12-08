@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,6 +7,8 @@ using UnityEngine.UI;
 public class UI_AttendancePopup : MonoBehaviour
 {
     [SerializeField] private Button _closeButton;
+    [SerializeField] private Button _claimButton;
+    [SerializeField] private TextMeshProUGUI _messageText;
     [SerializeField] private UI_AttendanceSlot[] _slots;
     [SerializeField] private Sprite _goldIcon;
     [SerializeField] private Sprite _gemIcon;
@@ -29,6 +32,41 @@ public class UI_AttendancePopup : MonoBehaviour
 
         // 닫기 버튼을 누르면 창을 끄도록 연결한다
         _closeButton.onClick.AddListener(Close);
+    }
+
+    // OnAttendanceChanged를 구독한다
+    private void Start()
+    {
+        // 출석이 바뀌면 다시 그리도록 매니저 이벤트를 구독한다
+        AttendanceManager.Instance.OnAttendanceChanged += OnAttendanceChanged;
+    }
+
+    // OnAttendanceChanged 구독을 해제한다
+    private void OnDestroy()
+    {
+        // 매니저가 남아 있으면 구독을 해제한다
+        if (AttendanceManager.Instance != null)
+        {
+            AttendanceManager.Instance.OnAttendanceChanged -= OnAttendanceChanged;
+        }
+    }
+
+    // 7칸의 보상과 상태, ClaimButton, MessageText를 다시 그린다
+    private void Refresh()
+    {
+        throw new NotImplementedException();
+    }
+
+    // ClaimButton을 눌렀을 때 ClaimAttendanceUseCase를 실행한다
+    private void OnClaimButtonClicked()
+    {
+        throw new NotImplementedException();
+    }
+
+    // 출석이 바뀌었을 때 다시 그린다
+    private void OnAttendanceChanged(IReadOnlyAttendance attendance)
+    {
+        throw new NotImplementedException();
     }
 
     // 켜질 때마다 7칸을 다시 채운다
