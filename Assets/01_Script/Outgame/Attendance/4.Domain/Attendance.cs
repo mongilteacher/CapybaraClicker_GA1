@@ -112,6 +112,12 @@ public class Attendance : IReadOnlyAttendance
         // 1~7일차 밖이면 상태를 물을 수 없다
         ValidateDay(day);
 
+        // 7일차를 받고 하루 넘겼으면 새 바퀴이므로 1일차만 오늘 받을 칸이고 나머지는 먼 칸이다
+        if (IsNewRound(today))
+        {
+            return day == 1 ? SlotState.Ready : SlotState.Locked;
+        }
+
         // 이미 받은 일차는 받은 칸이다
         if (day <= ClaimedCount)
         {
@@ -138,6 +144,12 @@ public class Attendance : IReadOnlyAttendance
             return false;
         }
 
+        // 새 바퀴이면 받은 칸 수를 0으로 되돌려 1일차부터 받게 한다 (_rewards[7]을 읽지 않는다)
+        if (IsNewRound(today))
+        {
+            ClaimedCount = 0;
+        }
+
         // 다음 칸의 보상을 돌려줄 값으로 정한다
         reward = _rewards[ClaimedCount];
 
@@ -145,6 +157,13 @@ public class Attendance : IReadOnlyAttendance
         ClaimedCount++;
         LastClaimDate = today.Date;
         return true;
+    }
+
+    // 7칸을 다 받았고 마지막으로 받은 날보다 today가 뒤이면 새 바퀴다 (저장하지 않고 계산한다)
+    private bool IsNewRound(DateTime today)
+    {
+        // 마지막 칸까지 받았고 오늘 다시 받을 수 있으면 새 바퀴다
+        return ClaimedCount == DayCount && CanClaim(today);
     }
 
     // 일차가 1~7 안인지 확인하고, 밖이면 예외로 알린다
