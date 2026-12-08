@@ -9,8 +9,8 @@ public class AttendanceRewardSpec
     [SerializeField] private double _amount;
 
     // 보상 재화 종류
-    public CurrencyType CurrencyType => throw new NotImplementedException();
+    public CurrencyType CurrencyType => _currencyType;
 
     // 보상 금액
-    public double Amount => throw new NotImplementedException();
+    public double Amount => _amount;
 }
