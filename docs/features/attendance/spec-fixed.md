@@ -56,6 +56,7 @@ Assets/01_Script/Outgame/Attendance/
     5.Repository/PlayerPrefsAttendanceRepository.cs
     5.Repository/LocalClock.cs
 Assets/01_Script/UI/Attendance/
+    UI_AttendanceButton.cs
     UI_AttendancePopup.cs
     UI_AttendanceSlot.cs
 Assets/01_Script/Tests/Editor/Attendance/
@@ -67,8 +68,10 @@ Assets/01_Script/Tests/Editor/Attendance/
 
 ## 화면 흐름
 
-- **열기**: HUD의 `AttendanceButton`을 누르면 `UI_AttendancePopup`이 열린다.
-- **자동으로 열기**: 로그인 후 GameScene에 들어왔을 때 받을 수 있는 상태이면 창이 자동으로 한 번 열린다. UI의 `Start`에서 `AttendanceManager.CanClaim`으로 확인한다. 받지 않고 닫으면 다시 열리지 않는다.
+- **열기**: HUD의 `AttendanceButton`을 누르면 `UI_AttendancePopup`이 열린다. 버튼에 붙은 `UI_AttendanceButton`이 팝업을 켠다.
+- **자동으로 열기**: 로그인 후 GameScene에 들어왔을 때 받을 수 있는 상태이면 창이 자동으로 한 번 열린다. `UI_AttendanceButton`의 `Start`에서 `AttendanceManager.CanClaim`으로 확인한다. 받지 않고 닫으면 다시 열리지 않는다.
+  - 팝업은 씬에 비활성 상태로 놓여 있어 켜지기 전에는 `Start`가 실행되지 않는다. 그래서 자동 열기 확인은 팝업이 아니라 항상 켜져 있는 `UI_AttendanceButton`이 맡는다.
+- **갱신**: `UI_AttendancePopup`은 켜질 때마다 상태를 다시 그리고, `OnAttendanceChanged`를 구독해 수령 직후 갱신한다.
 - **닫기**: `CloseButton`으로 닫는다. 보상을 받은 뒤에도 창은 열어 둔다.
 - **창을 열 때마다** 상태를 다시 계산한다. 창을 열어 둔 채 자정이 지나도 실시간으로 갱신하지 않으며, 수령 시 유스케이스가 다시 확인한다.
 
@@ -106,4 +109,4 @@ Assets/01_Script/Tests/Editor/Attendance/
   - 7일차를 받은 날에는 체크가 7개이고, 다음 날 1일차로 돌아간다.
   - 기기 시계가 마지막으로 받은 날짜보다 과거이면 받을 수 없다.
   - 보상표가 7줄이 아니거나, 금액이 0 이하이거나, 골드·젬이 아닌 종류이면 예외가 난다.
-- **Play로 직접 확인**: 매니저, 유스케이스, UI, 자동으로 열리는 동작은 Unity Editor에서 확인한다. 다음 날은 `LastClaimDate` 키를 바꿔 흉내 낸다.
+- **Play로 직접 확인**: 매니저, 유스케이스, UI, `UI_AttendanceButton`의 자동으로 열리는 동작은 Unity Editor에서 확인한다. 다음 날은 `LastClaimDate` 키를 바꿔 흉내 낸다.
