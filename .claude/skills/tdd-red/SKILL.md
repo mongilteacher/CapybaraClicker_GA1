@@ -114,8 +114,25 @@ public void 확정_보상표로_1일차를_물으면_10_젬을_돌려준다()
 Unity Editor가 이 프로젝트를 열고 있어야 한다. 명령은 Git Bash에서 돌린다(PATH에 없으면 `export PATH="$PATH:$HOME/AppData/Local/Unity/bin"`).
 
 1. **컴파일**: `unity recompile --json`. 스크립트를 막 만든 직후에는 Unity가 스스로 컴파일하느라 응답이 늦을 수 있으니, 결과가 올 때까지 몇 번 다시 시도한다. `"compilationFailed": true`이면 오류 줄(`"raw"`)을 읽고 테스트나 stub의 **선언**을 고친 뒤 다시 컴파일한다.
-2. **테스트 실행**: `unity command test run --mode editor --async-tests`로 시작하고, `unity command test status --detail summary`로 끝났는지 본다.
-3. **실패 내용 보기**: `unity command test status --detail failures`로 실패한 테스트마다 메시지를 읽는다. (동기 실행 `unity command test run --mode editor --result-only`는 실패한 테스트의 이름만 알려 주므로, 실패 이유를 볼 때는 쓰지 않는다.)
+2. **테스트 실행**: `unity command test run --mode editor --async-tests`로 시작하고, `unity command test status --detail summary`로 끝났는지 본다. 실행 중이면 몇 초 뒤 다시 묻는다. 모두 통과하면 결과가 오고, 하나라도 실패하면 `"N of M tests failed: 이름, 이름, … and K more"` 오류가 온다. 여기서 실패 수와 전체 수를 얻는다.
+3. **실패 내용 보기**: 테스트가 실패하면 `test status`(`--detail failures`를 줘도)와 동기 실행 `test run --result-only` 모두 **실패한 테스트의 이름만** 알려 준다. 실패 메시지는 Unity가 실행할 때마다 새로 쓰는 결과 파일에서 읽는다.
+   - 자리: `$HOME/AppData/LocalLow/{회사 이름}/{제품 이름}/TestResults.xml` (Player Settings의 Company Name·Product Name. 이 프로젝트는 `DefaultCompany/CapybaraClicker_GA1`)
+   - 파일의 수정 시각이 방금 돌린 시각인지 먼저 본다. 예전 파일이면 실행이 아직 끝나지 않은 것이다.
+   - NUnit XML이다. 루트의 `total`·`passed`·`failed`로 개수를 보고, `result`가 `Passed`가 아닌 `test-case`마다 `name`과 `failure/message`를 읽는다.
+
+   ```bash
+   python - "$HOME/AppData/LocalLow/DefaultCompany/CapybaraClicker_GA1/TestResults.xml" <<'EOF'
+   import sys, xml.etree.ElementTree as ET
+   root = ET.parse(sys.argv[1]).getroot()
+   print("total", root.get("total"), "passed", root.get("passed"), "failed", root.get("failed"))
+   for case in root.iter("test-case"):
+       if case.get("result") != "Passed":
+           message = case.find("failure/message")
+           print("-", case.get("name"), "::", (message.text or "").strip().replace("\n", " | ")[:200])
+   EOF
+   ```
+
+   - 기존 테스트 수는 `total`에서 새 테스트 수를 뺀 것이고, 기존 테스트가 모두 통과했는지는 실패 목록에 새 테스트만 있는지로 본다.
 
 **판정**
 
