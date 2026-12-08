@@ -176,27 +176,27 @@ public class UI_AttendanceSlot : MonoBehaviour
 대상은 `Attendance`(4.Domain)뿐이다. 매니저·UI는 「Play로 확인」에서 본다. 확정 보상표는 10 젬, 20 젬, 1,000,000 골드, 50 젬, 100 젬, 500 젬, 1000 젬이다.
 
 ### 정상
-- [ ] [정상] `Attendance` 생성자 — 골드·젬으로 된 확정 보상표 7줄이면 예외 없이 만들어진다
-- [ ] [정상] `Attendance.GetReward` — 확정 보상표로 1~7일차를 차례로 물으면 10 젬, 20 젬, 1,000,000 골드, 50 젬, 100 젬, 500 젬, 1000 젬을 표 순서대로 돌려준다
+- [x] [정상] `Attendance` 생성자 — 골드·젬으로 된 확정 보상표 7줄이면 예외 없이 만들어진다
+- [x] [정상] `Attendance.GetReward` — 확정 보상표로 1~7일차를 차례로 물으면 10 젬, 20 젬, 1,000,000 골드, 50 젬, 100 젬, 500 젬, 1000 젬을 표 순서대로 돌려준다
 
 ### 경계
-- [ ] [경계] `Attendance.GetReward` — 첫 칸인 1일차를 물으면 10 젬(`CurrencyType.Gem`, 10)을 돌려준다
-- [ ] [경계] `Attendance.GetReward` — 마지막 칸인 7일차를 물으면 1000 젬(`CurrencyType.Gem`, 1000)을 돌려준다
-- [ ] [경계] `Attendance.GetReward` — 0일차를 물으면 `ArgumentOutOfRangeException`이 난다
-- [ ] [경계] `Attendance.GetReward` — 8일차를 물으면 `ArgumentOutOfRangeException`이 난다
-- [ ] [경계] `Attendance` 생성자 — 보상표가 6줄이면 `ArgumentException`이 난다
-- [ ] [경계] `Attendance` 생성자 — 보상표가 8줄이면 `ArgumentException`이 난다
-- [ ] [경계] `Attendance` 생성자 — 어떤 줄의 금액이 0이면 `ArgumentException`이 난다
+- [x] [경계] `Attendance.GetReward` — 첫 칸인 1일차를 물으면 10 젬(`CurrencyType.Gem`, 10)을 돌려준다
+- [x] [경계] `Attendance.GetReward` — 마지막 칸인 7일차를 물으면 1000 젬(`CurrencyType.Gem`, 1000)을 돌려준다
+- [x] [경계] `Attendance.GetReward` — 0일차를 물으면 `ArgumentOutOfRangeException`이 난다
+- [x] [경계] `Attendance.GetReward` — 8일차를 물으면 `ArgumentOutOfRangeException`이 난다
+- [x] [경계] `Attendance` 생성자 — 보상표가 6줄이면 `ArgumentException`이 난다
+- [x] [경계] `Attendance` 생성자 — 보상표가 8줄이면 `ArgumentException`이 난다
+- [x] [경계] `Attendance` 생성자 — 어떤 줄의 금액이 0이면 `ArgumentException`이 난다
 
 ### 예외
-- [ ] [예외] `Attendance` 생성자 — 보상표가 null이면 `ArgumentNullException`이 난다
-- [ ] [예외] `Attendance` 생성자 — 보상표가 0줄이면 `ArgumentException`이 난다
-- [ ] [예외] `Attendance` 생성자 — 어떤 줄이 null이면 `ArgumentException`이 난다
-- [ ] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 음수(-10)이면 `ArgumentException`이 난다
-- [ ] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 NaN이면 `ArgumentException`이 난다
-- [ ] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 양의 무한대이면 `ArgumentException`이 난다
-- [ ] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 `CurrencyType.Ruby`이면 `ArgumentException`이 난다
-- [ ] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 `CurrencyType.Count`이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 보상표가 null이면 `ArgumentNullException`이 난다
+- [x] [예외] `Attendance` 생성자 — 보상표가 0줄이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄이 null이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 음수(-10)이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 NaN이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 금액이 양의 무한대이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 `CurrencyType.Ruby`이면 `ArgumentException`이 난다
+- [x] [예외] `Attendance` 생성자 — 어떤 줄의 재화가 `CurrencyType.Count`이면 `ArgumentException`이 난다
 
 ## 완료 조건 대조
 
@@ -210,8 +210,8 @@ public class UI_AttendanceSlot : MonoBehaviour
 
 ## Play로 확인
 
-- [ ] Given GameScene에 로그인해 들어온 상태, When HUD의 `AttendanceButton`을 누르면, Then 출석 창이 열린다.
-- [ ] Given 출석 창이 열린 상태, When `CloseButton`을 누르면, Then 창이 닫히고 다시 버튼으로 열 수 있다.
-- [ ] Given 출석 창이 열린 상태, When 7칸을 보면, Then `Day`에 `1일차`~`7일차`, `Amount`에 줄임 표기 금액(3일차는 1,000,000 골드의 줄임 표기)이 보이고, `Coin`은 골드 칸에서 골드 아이콘, 젬 칸에서 젬 아이콘(`UI_ic_gem.png`)이다.
-- [ ] Given `AttendanceManager`에 보상표가 연결되지 않은 상태, When Play를 누르면, Then Console에 원인을 적은 예외가 난다.
-- [ ] 세로 화면(1080×2400)에서 텍스트가 칸을 넘지 않는다.
+- [x] Given GameScene에 로그인해 들어온 상태, When HUD의 `AttendanceButton`을 누르면, Then 출석 창이 열린다.
+- [x] Given 출석 창이 열린 상태, When `CloseButton`을 누르면, Then 창이 닫히고 다시 버튼으로 열 수 있다.
+- [x] Given 출석 창이 열린 상태, When 7칸을 보면, Then `Day`에 `1일차`~`7일차`, `Amount`에 줄임 표기 금액(3일차는 1,000,000 골드의 줄임 표기)이 보이고, `Coin`은 골드 칸에서 골드 아이콘, 젬 칸에서 젬 아이콘(`UI_ic_gem.png`)이다.
+- [x] Given `AttendanceManager`에 보상표가 연결되지 않은 상태, When Play를 누르면, Then Console에 원인을 적은 예외가 난다.
+- [x] 세로 화면(1080×2400)에서 텍스트가 칸을 넘지 않는다.

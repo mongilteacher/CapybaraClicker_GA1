@@ -13,24 +13,44 @@ public class UI_AttendancePopup : MonoBehaviour
     // 창을 켠다 (꺼져 있어도 밖에서 부를 수 있다)
     public void Open()
     {
-        throw new NotImplementedException();
+        // 창 오브젝트를 켠다 (처음 켜질 때 Awake, 켜질 때마다 OnEnable이 불린다)
+        gameObject.SetActive(true);
     }
 
     // 칸 수를 확인하고 닫기 버튼을 연결한다
     private void Awake()
     {
-        throw new NotImplementedException();
+        // 칸이 한 바퀴의 칸 수만큼 연결돼 있어야 한다
+        if (_slots == null || _slots.Length != Attendance.DayCount)
+        {
+            int count = _slots == null ? 0 : _slots.Length;
+            throw new InvalidOperationException($"출석 칸은 {Attendance.DayCount}개가 연결돼야 합니다: {count}개");
+        }
+
+        // 닫기 버튼을 누르면 창을 끄도록 연결한다
+        _closeButton.onClick.AddListener(Close);
     }
 
     // 켜질 때마다 7칸을 다시 채운다
     private void OnEnable()
     {
-        throw new NotImplementedException();
+        // 매니저에서 출석을 읽는다
+        IReadOnlyAttendance attendance = AttendanceManager.Instance.Get();
+
+        // 칸마다 일차, 보상, 재화 아이콘을 채운다
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            int day = i + 1;
+            Currency reward = attendance.GetReward(day);
+            Sprite icon = reward.Type == CurrencyType.Gold ? _goldIcon : _gemIcon;
+            _slots[i].Bind(day, reward, icon);
+        }
     }
 
     // 창을 끈다
     private void Close()
     {
-        throw new NotImplementedException();
+        // 창 오브젝트를 끈다
+        gameObject.SetActive(false);
     }
 }
