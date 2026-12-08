@@ -143,11 +143,11 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
 ## Play로 확인
 
-- [ ] Given 1일차를 받은 상태, When Play를 멈췄다가 다시 로그인해 들어오면, Then 1일차에 체크가 있고 `ClaimButton`은 꺼져 있다.
-- [ ] Given 계정 A로 1일차를 받은 상태, When 계정 B로 로그인하면, Then B의 출석 창에서는 1일차를 받을 수 있다. 다시 A로 로그인하면 A의 기록이 그대로다.
-- [ ] Given `LastClaimDate` 키에 해석할 수 없는 문자열을 넣은 상태, When 게임에 들어오면, Then 오류 없이 기록이 없는 상태(1일차부터)로 시작한다.
-- [ ] Given `ClaimedCount` 키에 99를 넣은 상태, When 게임에 들어오면, Then 오류 없이 7로 보정되어 표시된다.
-- [ ] Given 로그인 없이 GameScene을 바로 연 상태, When Play를 누르면, Then 경고를 남기고 LoginScene이 열린다.
+- [x] Given 1일차를 받은 상태, When Play를 멈췄다가 다시 로그인해 들어오면, Then 1일차에 체크가 있고 `ClaimButton`은 꺼져 있다.
+- [x] Given 계정 A로 1일차를 받은 상태, When 계정 B로 로그인하면, Then B의 출석 창에서는 1일차를 받을 수 있다. 다시 A로 로그인하면 A의 기록이 그대로다.
+- [x] Given `LastClaimDate` 키에 해석할 수 없는 문자열을 넣은 상태, When 게임에 들어오면, Then 오류 없이 기록이 없는 상태(1일차부터)로 시작한다.
+- [x] Given `ClaimedCount` 키에 99를 넣은 상태, When 게임에 들어오면, Then 오류 없이 7로 보정되어 표시된다.
+- [x] Given 로그인 없이 GameScene을 바로 연 상태, When Play를 누르면, Then 경고를 남기고 LoginScene이 열린다.
 
 ## 자율 루프 STOP
 
