@@ -62,6 +62,27 @@ public class Attendance : IReadOnlyAttendance
         }
     }
 
+    // 보상표를 검사하고, 저장된 받은 칸 수와 마지막으로 받은 날짜로 상태를 되살린다 (lastClaimDate의 시각은 버린다)
+    public Attendance(IReadOnlyList<AttendanceRewardSpec> rewardSpecs, int claimedCount, DateTime? lastClaimDate)
+        : this(rewardSpecs)
+    {
+        // 받은 칸 수는 0~7 안이어야 한다 (보정은 호출하는 쪽이 한다)
+        if (claimedCount < 0 || claimedCount > DayCount)
+        {
+            throw new ArgumentOutOfRangeException(nameof(claimedCount), claimedCount, $"받은 칸 수는 0 이상 {DayCount} 이하여야 합니다.");
+        }
+
+        // 받은 적이 있다는데 날짜가 없는 상태는 만들 수 없다
+        if (claimedCount >= 1 && lastClaimDate == null)
+        {
+            throw new ArgumentException($"받은 칸 수가 {claimedCount}인데 마지막으로 받은 날짜가 없습니다.", nameof(lastClaimDate));
+        }
+
+        // 받은 칸 수를 되살리고, 날짜는 시각을 버려 담는다
+        ClaimedCount = claimedCount;
+        LastClaimDate = lastClaimDate?.Date;
+    }
+
     // day일차(1~7)의 보상
     public Currency GetReward(int day)
     {

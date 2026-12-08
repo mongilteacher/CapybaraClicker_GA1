@@ -1,9 +1,12 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-// 보상표로 출석 엔티티를 만들고 읽기 전용으로 내주는 매니저
+// 보상표와 저장된 상태로 출석 엔티티를 만들고 읽기 전용으로 내주며, 수령을 저장하는 매니저
 public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
+    private const string LoginSceneName = "LoginScene";
+
     [SerializeField] private AttendanceRewardTableSO _rewardTable;
 
     // 출석이 바뀌었음을 알린다 (매니저는 누가 듣는지 모른다)
@@ -17,6 +20,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     // 오늘 날짜를 알려 주는 시계
     private IClock _clock;
+
+    // 출석 상태를 저장하고 불러오는 저장소 (어디에 저장하는지는 몰라도 된다)
+    private IAttendanceRepository _repository;
 
     // 보상표가 연결됐는지 확인하고 Attendance를 만든다
     protected override void Awake()
@@ -35,8 +41,27 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
             throw new InvalidOperationException("AttendanceRewardTableSO가 연결되지 않았습니다.");
         }
 
-        // 보상표로 출석을 만든다 (잘못된 보상표는 Attendance가 예외로 알린다)
-        _attendance = new Attendance(_rewardTable.Specs);
+        // 로그인한 이메일이 없으면(로그인 없이 GameScene을 바로 연 경우) 경고를 남기고 LoginScene을 연다
+        string email = AccountManager.Instance != null ? AccountManager.Instance.Email : null;
+        if (string.IsNullOrEmpty(email))
+        {
+            Debug.LogWarning("로그인한 이메일이 없어 LoginScene을 엽니다.");
+            SceneManager.LoadScene(LoginSceneName);
+            return;
+        }
+
+        // 로그인한 이메일로 PlayerPrefs 저장소를 만든다
+        _repository = new PlayerPrefsAttendanceRepository(email);
+
+        // 저장된 날짜와 받은 칸 수를 불러온다
+        DateTime? lastClaimDate = _repository.LoadLastClaimDate();
+        int claimedCount = _repository.LoadClaimedCount();
+
+        // 날짜가 없으면 기록이 없는 상태로 보고 0칸부터, 있으면 받은 칸 수를 0~7로 맞춘다
+        claimedCount = lastClaimDate == null ? 0 : Mathf.Clamp(claimedCount, 0, Attendance.DayCount);
+
+        // 보상표와 저장된 상태로 출석을 만든다 (잘못된 보상표는 Attendance가 예외로 알린다)
+        _attendance = new Attendance(_rewardTable.Specs, claimedCount, lastClaimDate);
 
         // 오늘 날짜는 기기 현지 시계로 받는다 (구현체를 고르는 한 줄)
         _clock = new LocalClock();
@@ -64,6 +89,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         {
             return false;
         }
+
+        // 수령 기록을 저장한다
+        _repository.Save(_attendance);
 
         // 수령을 기록했으니 바뀌었음을 알린다
         OnAttendanceChanged?.Invoke(_attendance);

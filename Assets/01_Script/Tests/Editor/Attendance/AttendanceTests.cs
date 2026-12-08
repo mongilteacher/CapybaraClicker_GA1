@@ -519,10 +519,246 @@ public class AttendanceTests
         }
     }
 
+    // ---------- 출석 기록 저장하기: 정상 ----------
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_어제로_만들면_ClaimedCount는_3이다()
+    {
+        // 준비·실행: 받은 칸 수 3, 마지막으로 받은 날짜 어제로 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Yesterday);
+
+        // 확인: 받은 칸 수가 3이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(3));
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_어제로_만들면_LastClaimDate는_어제이다()
+    {
+        // 준비·실행: 받은 칸 수 3, 마지막으로 받은 날짜 어제로 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Yesterday);
+
+        // 확인: 마지막으로 받은 날짜가 어제여야 한다.
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(Yesterday));
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_어제인_출석에서_오늘_1일차부터_3일차를_물으면_모두_Claimed이다()
+    {
+        // 준비: 받은 칸 수 3, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Yesterday);
+
+        // 실행·확인: 1~3일차는 모두 받은 칸이어야 한다.
+        for (int day = 1; day <= 3; day++)
+        {
+            Assert.That(attendance.GetSlotState(day, Today), Is.EqualTo(SlotState.Claimed), $"{day}일차");
+        }
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_어제인_출석에서_오늘_4일차를_물으면_Ready이다()
+    {
+        // 준비: 받은 칸 수 3, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Yesterday);
+
+        // 실행·확인: 4일차는 오늘 받을 칸이어야 한다.
+        Assert.That(attendance.GetSlotState(4, Today), Is.EqualTo(SlotState.Ready));
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_어제인_출석에서_오늘_5일차부터_7일차를_물으면_모두_Locked이다()
+    {
+        // 준비: 받은 칸 수 3, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Yesterday);
+
+        // 실행·확인: 5~7일차는 모두 아직 먼 칸이어야 한다.
+        for (int day = 5; day <= Attendance.DayCount; day++)
+        {
+            Assert.That(attendance.GetSlotState(day, Today), Is.EqualTo(SlotState.Locked), $"{day}일차");
+        }
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_어제인_출석에서_오늘_물으면_받을_수_있다()
+    {
+        // 준비: 받은 칸 수 3, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Yesterday);
+
+        // 실행·확인: 오늘 받을 수 있어야 한다.
+        Assert.That(attendance.CanClaim(Today), Is.True);
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_오늘인_출석에서_오늘_물으면_받을_수_없다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 오늘인 출석을 만든다 (오늘 받고 다시 켠 상태).
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today);
+
+        // 실행·확인: 오늘 받을 수 없어야 한다.
+        Assert.That(attendance.CanClaim(Today), Is.False);
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_오늘인_출석에서_오늘_1일차를_물으면_Claimed이다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 오늘인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today);
+
+        // 실행·확인: 1일차는 받은 칸이어야 한다.
+        Assert.That(attendance.GetSlotState(1, Today), Is.EqualTo(SlotState.Claimed));
+    }
+
+    // ---------- 출석 기록 저장하기: 경계 ----------
+
+    [Test]
+    public void ClaimedCount_0_LastClaimDate_null로_만들면_ClaimedCount는_0이다()
+    {
+        // 준비·실행: 받은 칸 수 0, 마지막으로 받은 날짜 null로 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 0, null);
+
+        // 확인: 받은 칸 수가 0이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void ClaimedCount_0_LastClaimDate_null로_만들면_LastClaimDate는_null이다()
+    {
+        // 준비·실행: 받은 칸 수 0, 마지막으로 받은 날짜 null로 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 0, null);
+
+        // 확인: 마지막으로 받은 날짜가 없어야 한다.
+        Assert.That(attendance.LastClaimDate, Is.Null);
+    }
+
+    [Test]
+    public void ClaimedCount_0_LastClaimDate_null로_만든_출석에서_오늘_1일차를_물으면_Ready이다()
+    {
+        // 준비: 받은 칸 수 0, 마지막으로 받은 날짜 null인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 0, null);
+
+        // 실행·확인: 1일차는 오늘 받을 칸이어야 한다.
+        Assert.That(attendance.GetSlotState(1, Today), Is.EqualTo(SlotState.Ready));
+    }
+
+    [Test]
+    public void ClaimedCount_7_최댓값_LastClaimDate_오늘이면_예외_없이_만들어지고_ClaimedCount는_7이다()
+    {
+        // 준비: 확정 보상표를 만든다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+
+        // 실행: 받은 칸 수 7, 마지막으로 받은 날짜 오늘로 출석을 만든다.
+        Attendance attendance = null;
+        Assert.DoesNotThrow(() => attendance = new Attendance(specs, 7, Today));
+
+        // 확인: 받은 칸 수가 7이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(7));
+    }
+
+    [Test]
+    public void ClaimedCount가_음수_1이면_ArgumentOutOfRangeException이_난다()
+    {
+        // 준비: 확정 보상표를 만든다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+
+        // 실행·확인: 받은 칸 수 -1로 만들면 범위 밖 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Attendance(specs, -1, Yesterday));
+    }
+
+    [Test]
+    public void ClaimedCount가_8이면_ArgumentOutOfRangeException이_난다()
+    {
+        // 준비: 확정 보상표를 만든다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+
+        // 실행·확인: 받은 칸 수 8로 만들면 범위 밖 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Attendance(specs, 8, Yesterday));
+    }
+
+    [Test]
+    public void LastClaimDate에_어제_낮_12시를_넘기면_LastClaimDate는_시각_없이_어제_자정이_된다()
+    {
+        // 준비: 어제 낮 12시를 만든다.
+        DateTime yesterdayNoon = new DateTime(2025, 12, 31, 12, 0, 0);
+
+        // 실행: 어제 낮 12시를 마지막으로 받은 날짜로 넘겨 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, yesterdayNoon);
+
+        // 확인: 시각 없이 어제 자정이어야 한다.
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(Yesterday));
+    }
+
+    // ---------- 출석 기록 저장하기: 예외 ----------
+
+    [Test]
+    public void ClaimedCount가_99이면_ArgumentOutOfRangeException이_난다()
+    {
+        // 준비: 확정 보상표를 만든다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+
+        // 실행·확인: 받은 칸 수 99로 만들면 범위 밖 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Attendance(specs, 99, Yesterday));
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_null이면_ArgumentException이_난다()
+    {
+        // 준비: 확정 보상표를 만든다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+
+        // 실행·확인: 받은 칸이 있는데 날짜가 없으면 정확히 잘못된 인자 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(specs, 3, null));
+    }
+
+    [Test]
+    public void 저장된_상태로_만들_때_보상표가_null이면_ArgumentNullException이_난다()
+    {
+        // 실행·확인: 보상표 null로 만들면 null 인자 예외가 나야 한다.
+        Assert.Throws<ArgumentNullException>(() => new Attendance(null, 3, Yesterday));
+    }
+
+    [Test]
+    public void 저장된_상태로_만들_때_보상표가_6줄이면_ArgumentException이_난다()
+    {
+        // 준비: 확정 보상표에서 마지막 줄을 뺀다.
+        List<AttendanceRewardSpec> specs = CreateSpecs();
+        specs.RemoveAt(specs.Count - 1);
+
+        // 실행·확인: 저장된 상태로 만들면 잘못된 인자 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(specs, 3, Yesterday));
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_오늘인_출석에서_오늘_TryClaim하면_false를_돌려준다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 오늘인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today);
+
+        // 실행: 오늘 다시 받는다.
+        bool success = attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 실패해야 한다.
+        Assert.That(success, Is.False);
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_오늘인_출석에서_오늘_TryClaim해도_ClaimedCount는_1_그대로이다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 오늘인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today);
+
+        // 실행: 오늘 다시 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 받은 칸 수가 1 그대로여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
     // ---------- 도우미 ----------
 
     // 테스트가 정한 "오늘" 날짜 (자정)
     private static readonly DateTime Today = new DateTime(2026, 1, 1);
+
+    // 오늘의 전날 (자정)
+    private static readonly DateTime Yesterday = new DateTime(2025, 12, 31);
 
     // 오늘 낮 12시
     private static readonly DateTime TodayNoon = new DateTime(2026, 1, 1, 12, 0, 0);
