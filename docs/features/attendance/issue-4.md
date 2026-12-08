@@ -65,6 +65,6 @@
 
 ## Play로 확인
 
-- [ ] Given 1일차를 받은 뒤 `LastClaimDate` 키를 어제로 바꾼 상태, When 게임에 들어와 창을 열면, Then 1일차에 체크, 2일차가 "오늘 받을 칸"이고, 받으면 HUD 젬이 20 는다.
-- [ ] Given 2일차까지 받고 `LastClaimDate`를 어제로 바꾼 상태, When 3일차를 받으면, Then HUD 골드가 1,000,000 는다.
-- [ ] Given `LastClaimDate` 키를 내일로 바꾼 상태, When 창을 열면, Then `ClaimButton`이 꺼져 있고 "내일 다시 와 주세요."가 보인다.
+- [x] Given 1일차를 받은 뒤 `LastClaimDate` 키를 어제로 바꾼 상태, When 게임에 들어와 창을 열면, Then 1일차에 체크, 2일차가 "오늘 받을 칸"이고, 받으면 HUD 젬이 20 는다.
+- [x] Given 2일차까지 받고 `LastClaimDate`를 어제로 바꾼 상태, When 3일차를 받으면, Then HUD 골드가 1,000,000 는다.
+- [x] Given `LastClaimDate` 키를 내일로 바꾼 상태, When 창을 열면, Then `ClaimButton`이 꺼져 있고 "내일 다시 와 주세요."가 보인다.
