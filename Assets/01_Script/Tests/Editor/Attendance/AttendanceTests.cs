@@ -752,6 +752,239 @@ public class AttendanceTests
         Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
     }
 
+    // ---------- 다음 날 이어서 받기: 정상 ----------
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_어제인_출석에서_오늘_TryClaim하면_true를_돌려준다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Yesterday);
+
+        // 실행: 오늘 받는다.
+        bool success = attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 성공해야 한다.
+        Assert.That(success, Is.True);
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_어제인_출석에서_오늘_TryClaim하면_reward는_2일차_보상_20_젬이다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Yesterday);
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency reward);
+
+        // 확인: 2일차 보상 20 젬이어야 한다.
+        Assert.That(reward, Is.EqualTo(new Currency(CurrencyType.Gem, 20)));
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_어제인_출석에서_오늘_TryClaim하면_ClaimedCount는_2가_된다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Yesterday);
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 받은 칸 수가 2여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate_어제인_출석에서_오늘_TryClaim하면_LastClaimDate는_오늘이_된다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Yesterday);
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 마지막으로 받은 날짜가 오늘이어야 한다.
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(Today));
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_3일_전인_출석에서_오늘_TryClaim하면_true를_돌려준다()
+    {
+        // 준비: 받은 칸 수 3, 마지막으로 받은 날짜 3일 전인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Today.AddDays(-3));
+
+        // 실행: 오늘 받는다.
+        bool success = attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 성공해야 한다.
+        Assert.That(success, Is.True);
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_3일_전인_출석에서_오늘_TryClaim하면_reward는_4일차_보상_50_젬이다()
+    {
+        // 준비: 받은 칸 수 3, 마지막으로 받은 날짜 3일 전인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Today.AddDays(-3));
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency reward);
+
+        // 확인: 4일차 보상 50 젬이어야 한다.
+        Assert.That(reward, Is.EqualTo(new Currency(CurrencyType.Gem, 50)));
+    }
+
+    [Test]
+    public void ClaimedCount_3_LastClaimDate_3일_전인_출석에서_오늘_TryClaim하면_ClaimedCount는_4가_된다()
+    {
+        // 준비: 받은 칸 수 3, 마지막으로 받은 날짜 3일 전인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 3, Today.AddDays(-3));
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 빠진 날은 넘어가고 받은 칸 수는 4여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(4));
+    }
+
+    [Test]
+    public void ClaimedCount_2_LastClaimDate_어제인_출석에서_오늘_TryClaim하면_reward는_3일차_보상_1000000_골드이다()
+    {
+        // 준비: 받은 칸 수 2, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 2, Yesterday);
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency reward);
+
+        // 확인: 3일차 보상 1000000 골드여야 한다.
+        Assert.That(reward, Is.EqualTo(new Currency(CurrencyType.Gold, 1000000)));
+    }
+
+    // ---------- 다음 날 이어서 받기: 경계 ----------
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate에_어제_밤_11시_59분을_넘겨_만든_출석에서_오늘_자정으로_물으면_받을_수_있다()
+    {
+        // 준비: 어제 밤 11시 59분을 마지막으로 받은 날짜로 넘겨 출석을 만든다.
+        DateTime yesterdayNight = new DateTime(2025, 12, 31, 23, 59, 0);
+        Attendance attendance = new Attendance(CreateSpecs(), 1, yesterdayNight);
+
+        // 실행·확인: 오늘 자정으로 물으면 받을 수 있어야 한다.
+        Assert.That(attendance.CanClaim(Today), Is.True);
+    }
+
+    [Test]
+    public void ClaimedCount_5_LastClaimDate_어제인_출석에서_오늘_TryClaim하면_reward는_6일차_보상_500_젬이다()
+    {
+        // 준비: 받은 칸 수 5, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 5, Yesterday);
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency reward);
+
+        // 확인: 6일차 보상 500 젬이어야 한다.
+        Assert.That(reward, Is.EqualTo(new Currency(CurrencyType.Gem, 500)));
+    }
+
+    [Test]
+    public void ClaimedCount_5_LastClaimDate_어제인_출석에서_오늘_TryClaim하면_ClaimedCount는_6이_된다()
+    {
+        // 준비: 받은 칸 수 5, 마지막으로 받은 날짜 어제인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 5, Yesterday);
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 받은 칸 수가 6이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(6));
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate가_내일인_출석에서_오늘_물으면_받을_수_없다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 내일인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today.AddDays(1));
+
+        // 실행·확인: 오늘 받을 수 없어야 한다.
+        Assert.That(attendance.CanClaim(Today), Is.False);
+    }
+
+    // ---------- 다음 날 이어서 받기: 예외 ----------
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate가_내일인_출석에서_오늘_TryClaim하면_false를_돌려준다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 내일인 출석을 만든다 (기기 시계가 과거로 감).
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today.AddDays(1));
+
+        // 실행: 오늘 받는다.
+        bool success = attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 실패해야 한다.
+        Assert.That(success, Is.False);
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate가_내일인_출석에서_오늘_TryClaim하면_reward는_금액_0이다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 내일인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today.AddDays(1));
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency reward);
+
+        // 확인: 보상은 비어 있어야 한다.
+        Assert.That(reward.IsZero, Is.True);
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate가_내일인_출석에서_오늘_TryClaim해도_ClaimedCount는_1_그대로이다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 내일인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today.AddDays(1));
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 받은 칸 수가 1 그대로여야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate가_내일인_출석에서_오늘_TryClaim해도_LastClaimDate는_내일_그대로이다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 내일인 출석을 만든다.
+        DateTime tomorrow = Today.AddDays(1);
+        Attendance attendance = new Attendance(CreateSpecs(), 1, tomorrow);
+
+        // 실행: 오늘 받는다.
+        attendance.TryClaim(Today, out Currency _);
+
+        // 확인: 마지막으로 받은 날짜가 내일 그대로여야 한다.
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(tomorrow));
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate가_내일인_출석에서_오늘_1일차부터_7일차를_모두_물어도_Ready인_칸이_없다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 내일인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today.AddDays(1));
+
+        // 실행·확인: 1~7일차 어디도 오늘 받을 칸이 아니어야 한다.
+        for (int day = 1; day <= Attendance.DayCount; day++)
+        {
+            Assert.That(attendance.GetSlotState(day, Today), Is.Not.EqualTo(SlotState.Ready), $"{day}일차");
+        }
+    }
+
+    [Test]
+    public void ClaimedCount_1_LastClaimDate가_일주일_뒤인_출석에서_오늘_물으면_받을_수_없다()
+    {
+        // 준비: 받은 칸 수 1, 마지막으로 받은 날짜 일주일 뒤인 출석을 만든다.
+        Attendance attendance = new Attendance(CreateSpecs(), 1, Today.AddDays(7));
+
+        // 실행·확인: 오늘 받을 수 없어야 한다.
+        Assert.That(attendance.CanClaim(Today), Is.False);
+    }
+
     // ---------- 도우미 ----------
 
     // 테스트가 정한 "오늘" 날짜 (자정)
