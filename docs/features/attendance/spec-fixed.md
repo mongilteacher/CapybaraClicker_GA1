@@ -53,6 +53,7 @@ Assets/01_Script/Outgame/Attendance/
     4.Domain/AttendanceRewardTableSO.cs
     4.Domain/IAttendanceRepository.cs
     4.Domain/IClock.cs
+    4.Domain/SlotState.cs
     5.Repository/PlayerPrefsAttendanceRepository.cs
     5.Repository/LocalClock.cs
 Assets/01_Script/UI/Attendance/
@@ -63,6 +64,10 @@ Assets/01_Script/Tests/Editor/Attendance/
     AttendanceTests.cs
 ```
 
+- 칸 상태는 `SlotState` enum(`4.Domain/SlotState.cs`)으로 나타내고, `Attendance.GetSlotState(day, today)`가 돌려준다.
+  - `Claimed`: 받은 칸 (UI: `DoneCover`·`Check`)
+  - `Ready`: 오늘 받을 칸 (UI: `ReadyBg`·`Highlight`·`Sparkle`)
+  - `Locked`: 아직 먼 칸
 - 출석 규칙은 모두 `Attendance`(엔티티)에 두고, 오늘 날짜를 매개변수로 받는다.
 - `AttendanceManager`는 `CanClaim`, `TryClaim`, `OnAttendanceChanged`를 제공하고 UI를 모른다.
 
