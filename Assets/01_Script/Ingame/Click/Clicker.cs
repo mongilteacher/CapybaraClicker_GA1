@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 // 클릭을 하면 카피바라를 때리는 클리커
@@ -15,6 +16,12 @@ public class Clicker : MonoBehaviour
     {
         Pointer pointer = Pointer.current;
         if (pointer == null || !pointer.press.wasReleasedThisFrame)
+        {
+            return;
+        }
+
+        // UI(팝업, 버튼) 위를 눌렀으면 뒤의 카피바라를 때리지 않는다
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
             return;
         }
