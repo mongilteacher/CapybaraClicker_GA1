@@ -543,6 +543,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 5519669722547161718, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
+      propertyPath: _popup
+      value: 
+      objectReference: {fileID: 376461521}
     - target: {fileID: 5982891323651404924, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -917,6 +921,7 @@ Transform:
   - {fileID: 1874151339}
   - {fileID: 71878832}
   - {fileID: 531391137}
+  - {fileID: 376461520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &270612690 stripped
@@ -954,6 +959,151 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_Currency
   _goldText: {fileID: 270612690}
   _gemText: {fileID: 1775634581}
+--- !u!1001 &376461519
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 158134996}
+    m_Modifications:
+    - target: {fileID: 2418054879526438574, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418054879526438574, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_SortingOrder
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418054879526438574, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3337212317733870268, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_Name
+      value: UI_RoulettePopup
+      objectReference: {fileID: 0}
+    - target: {fileID: 3337212317733870268, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137589852467301563, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: _currencyView
+      value: 
+      objectReference: {fileID: 366495568}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+--- !u!224 &376461520 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6230326394295344724, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+  m_PrefabInstance: {fileID: 376461519}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &376461521 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4137589852467301563, guid: 9aa1823a372e74f0d83d8c2de3cc1ad3, type: 3}
+  m_PrefabInstance: {fileID: 376461519}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b581a7d2bd991e47bac24080d5f1618, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI_RoulettePopup
 --- !u!1001 &515503297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1858,6 +2008,7 @@ Transform:
   - {fileID: 697502131}
   - {fileID: 784807505}
   - {fileID: 119813298}
+  - {fileID: 2103320025}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &992491743
@@ -2237,6 +2388,51 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &2103320024
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2103320025}
+  - component: {fileID: 2103320026}
+  m_Layer: 0
+  m_Name: RouletteManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2103320025
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2103320024}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 904914175}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2103320026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2103320024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307abbc899e1ed0419245daa48451524, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RouletteManager
+  _rouletteTable: {fileID: 11400000, guid: ff18aba0094a8544aa1a0354c28129a8, type: 2}
 --- !u!1 &2121518884
 GameObject:
   m_ObjectHideFlags: 0
