@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
 
-public class TextureRequestTest : MonoBehaviour
+public class ImageRequestTest : MonoBehaviour
 {
     // 0. url: 특정 데이터가 있는 "주소"
     [SerializeField] private string _url = "https://yuchan1203.github.io/YuchanWiki/";
