@@ -42,14 +42,14 @@ public class UI_Calculate : MonoBehaviour
 
         // 1. 결과값을 네트워크로 받아오고
         // 호출과 결과값을 기다릴수있고 UI와 분리할수도 있다.
-        string result = await GetCalculate(number1, number2, type);
+        string result = await GetCalculateAsync(number1, number2, type);
 
         // 2. 그 결과값을 UI에 적용하고싶다.
         _resultText.text = result;
     }
 
 
-    private async Task<string> GetCalculate(int number1, int number2, OperationType type)
+    private async Task<string> GetCalculateAsync(int number1, int number2, OperationType type)
     {
         // 매개변수 파라미터
         string finalUrl = $"{_url}/{type.ToString().ToLower()}?number1={number1}&number2={number2}";
@@ -58,7 +58,7 @@ public class UI_Calculate : MonoBehaviour
         UnityWebRequest request = UnityWebRequest.Get(finalUrl);
 
         // 2. 요청을 보낸다. 응답을 비동기로 기다린다. 
-        await request.SendWebRequest();
+        await request.SendWebRequest(); // 최종 반환 형태는 실행 중인 작업
 
         // 3. 요청이 실패한다면 이유를 확인하다.
         if (request.result != UnityWebRequest.Result.Success)
