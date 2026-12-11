@@ -357,7 +357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c3c43b297a12ee4495517579e4784ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextureRequestText
-  _url: https://ca.slack-edge.com/Tsjskljlkjkljkd
+  _url: http://10.20.0.4:8000/image/karina
   _rawImage: {fileID: 334468112}
 --- !u!4 &882570524
 Transform:
@@ -403,7 +403,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 385fbcb8c59b2564ba655f7af180d599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextRequestTest
-  _url: sjdfklsdjklfjsdklfjsdlkjflksdjfklsjdklsfjldk
+  _url: http://127.0.0.1:8000/tables/attendance_reward
 --- !u!4 &1270643975
 Transform:
   m_ObjectHideFlags: 0
