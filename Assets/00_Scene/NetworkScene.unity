@@ -1948,6 +1948,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11e7ebf708cc7f546a3f9824b8be0e11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_Calculate
+  _url: http://127.0.0.1:8000/calculate
   _number1Input: {fileID: 199597550}
   _number2Input: {fileID: 1061139180}
   _addButton: {fileID: 1940719599}
