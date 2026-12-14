@@ -17,7 +17,7 @@ public class Attendance : IReadOnlyAttendance
     private readonly Currency[] _rewards;
 
     // 보상표를 검사하고 일차별 보상(Currency)으로 바꿔 들고 있는다
-    public Attendance(IReadOnlyList<IAttendanceRewardData> rewardSpecs)
+    public Attendance(IReadOnlyList<AttendanceRewardSpec> rewardSpecs)
     {
         // 보상표가 없으면 만들 수 없다
         if (rewardSpecs == null)
@@ -39,7 +39,7 @@ public class Attendance : IReadOnlyAttendance
             int day = i + 1;
 
             // 빈 줄은 쓸 수 없다
-            IAttendanceRewardData spec = rewardSpecs[i];
+            AttendanceRewardSpec spec = rewardSpecs[i];
             if (spec == null)
             {
                 throw new ArgumentException($"[{day}일차] 보상 줄이 비어 있습니다.", nameof(rewardSpecs));
@@ -63,7 +63,7 @@ public class Attendance : IReadOnlyAttendance
     }
 
     // 보상표를 검사하고, 저장된 받은 칸 수와 마지막으로 받은 날짜로 상태를 되살린다 (lastClaimDate의 시각은 버린다)
-    public Attendance(IReadOnlyList<IAttendanceRewardData> rewardSpecs, int claimedCount, DateTime? lastClaimDate)
+    public Attendance(IReadOnlyList<AttendanceRewardSpec> rewardSpecs, int claimedCount, DateTime? lastClaimDate)
         : this(rewardSpecs)
     {
         // 받은 칸 수는 0~7 안이어야 한다 (보정은 호출하는 쪽이 한다)
