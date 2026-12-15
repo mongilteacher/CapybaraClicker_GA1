@@ -1,17 +1,42 @@
 ﻿using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 public class ServerAuthService : IAuthService
 {
-    public UniTask<AuthResult> LogIn(Account account)
+    public async UniTask<AuthResult> LogIn(Account account)
     {
-        // Todo. 내 서버를 이용한 로그인
-        throw new System.NotImplementedException();
+        AccountRequest request = new AccountRequest(account.Email, account.Password);
+        ServerResponse response = await ServerApi.PostAsync("/auth/login", JsonUtility.ToJson(request));
+
+        if (response.StatusCode == 401)
+        {
+            return new AuthResult(false, AuthFailReason.AccountNotFound);
+        }
+
+        if (!response.IsSuccess)
+        {
+            return new AuthResult(false, null);
+        }
+
+        return new AuthResult(true, null);
     }
 
-    public UniTask<AuthResult> Register(Account account)
+    public async UniTask<AuthResult> Register(Account account)
     {
-        // Todo. 내 서버를 이용한 회원가입
-        throw new System.NotImplementedException();
+        AccountRequest request = new AccountRequest(account.Email, account.Password);
+        ServerResponse response = await ServerApi.PostAsync("/auth/register", JsonUtility.ToJson(request));
+
+        if (response.StatusCode == 400)
+        {
+            return new AuthResult(false, AuthFailReason.EmailAlreadyExists);
+        }
+
+        if (!response.IsSuccess)
+        {
+            return new AuthResult(false, null);
+        }
+
+        return new AuthResult(true, null);
     }
 
     public void LogOut()
