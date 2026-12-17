@@ -13,7 +13,7 @@ public static class ServerApi
     // 유니태스크란 기존 C# 태스크를 좀 더 유니티에 맞게 개조한 외부 라이브러리
     // - 클래스 대신 구조체를 씀으로써 매번 메모리 힙 할당 X
     // - 유니티 이벤트 사이클에 맞춘 여러 추가 비동기 함수들이 있음
-    public async static UniTask<ServerResponse> GetAsync(string path)
+    public async static UniTask<ServerResponse> GetAsync(string path, string token = null)
     {
         // 1. 주소와 경로를 합쳐서 최종 주소를 만든다.
         string finalUrl = BaseUrl + path;
@@ -24,6 +24,11 @@ public static class ServerApi
             // 3. 요청을 보낸다. (비동기 함수이기때문에 기다려야 한다.)
             try
             {
+                if (!string.IsNullOrEmpty(token))
+                {
+                    request.SetRequestHeader("Authorization", "Bearer " + token);
+                }
+
                 await request.SendWebRequest().ToUniTask();
             }
             catch (Exception e)
@@ -35,7 +40,7 @@ public static class ServerApi
         }
     }
 
-    public async static UniTask<ServerResponse> PostAsync(string path, string json)
+    public async static UniTask<ServerResponse> PostAsync(string path, string json, string token = null)
     {
         // 1. 주소와 경로를 합쳐서 최종 주소를 만든다.
         string finalUrl = BaseUrl + path;
@@ -46,6 +51,11 @@ public static class ServerApi
             // 3. 요청을 보낸다. (비동기 함수이기때문에 기다려야 한다.)
             try
             {
+                if (!string.IsNullOrEmpty(token))
+                {
+                    request.SetRequestHeader("Authorization", "Bearer " + token);
+                }
+
                 await request.SendWebRequest().ToUniTask();
             }
             catch (Exception e)
