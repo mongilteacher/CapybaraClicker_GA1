@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
@@ -10,8 +11,14 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
     protected override void Awake()
     {
         base.Awake();
-        _repository = new PlayerDataRepository();
 
         DontDestroyOnLoad(gameObject);
+    }
+
+    public async UniTask LoadAsync()
+    {
+        string token = AccountManager.Instance.AccessToken;
+        _repository = new PlayerDataRepository(token);
+        await _repository.LoadAsync();
     }
 }
