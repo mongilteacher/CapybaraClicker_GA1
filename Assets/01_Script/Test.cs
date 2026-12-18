@@ -15,23 +15,10 @@ public class Test : MonoBehaviour
 
         Debug.Log(a == b); // True
 
-        Student s1 = new Student("강윤민");
-        Student s2 = new Student("강윤민");
 
-        Debug.Log(s1 == s2); // False
 
         Currency c1 = new Currency(CurrencyType.Gold, -1000);
     }
 }
 
 
-
-public class Student
-{
-    private string _name;
-
-    public Student(string name)
-    {
-        _name = name;
-    }
-}
